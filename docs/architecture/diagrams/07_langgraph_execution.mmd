@@ -1,0 +1,11 @@
+flowchart TD
+  START((START)) --> M[model 节点：invoke_model / Chat Completions]
+  M --> R{route：requested 且无 error？}
+  R -->|是| T[tools 节点：execute_tools]
+  T --> X[执行工具：白名单校验 + MCP Client]
+  X --> L[写 agent_tool_calls：结果 / 耗时 / 状态]
+  L --> M
+  R -->|否| END((END：answer / error))
+  M -.-> LIMIT[最多 4 轮、最多 6 次工具调用；最终轮强制 tool_choice=none]
+  R -.终止原因.-> ERR[NO_TOOL_EVIDENCE / EMPTY_ANSWER / ROUND_LIMIT / TOOL_LIMIT]
+  ERR --> END

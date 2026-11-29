@@ -1,0 +1,258 @@
+digraph Sequence {
+graph [fontname="Noto Sans CJK SC", fontsize=18, labelloc="t", labeljust="c", bgcolor="#FFFFFF", pad="0.28", nodesep="0.42", ranksep="0.62", splines=ortho, compound=true];
+node [fontname="Noto Sans CJK SC", fontsize=10.5, shape=box, style="rounded,filled", color="#CBD5E1", fillcolor="#F8FAFC", fontcolor="#18313F", penwidth=1.15, margin="0.16,0.10"];
+edge [fontname="Noto Sans CJK SC", fontsize=9, color="#64748B", fontcolor="#475569", penwidth=1.15, arrowsize=0.72];
+rankdir=TB;
+label="08｜MCP 调用时序图（Host / Client / Server / LLM / PostgreSQL）";
+graph [ranksep="0.50", nodesep="0.50", splines=polyline];
+node [shape=point, width=0.06, height=0.06, label="", color="#94A3B8", fillcolor="#94A3B8", style=filled];
+{rank=same; p0; p1; p2; p3; p4;}
+p0 [shape=box, style="rounded,filled", label="总部管理员浏览器", fillcolor="#EAF3FB", color="#5B8DB8", fontname="Noto Sans CJK SC", fontsize=10.5, margin="0.16,0.10"];
+p1 [shape=box, style="rounded,filled", label="FastAPI Agent Host", fillcolor="#E8F5F1", color="#4F967E", fontname="Noto Sans CJK SC", fontsize=10.5, margin="0.16,0.10"];
+p2 [shape=box, style="rounded,filled", label="学校大模型 API", fillcolor="#FFF5E8", color="#C28A42", fontname="Noto Sans CJK SC", fontsize=10.5, margin="0.16,0.10"];
+p3 [shape=box, style="rounded,filled", label="MCP Server", fillcolor="#F4EDFA", color="#9674B6", fontname="Noto Sans CJK SC", fontsize=10.5, margin="0.16,0.10"];
+p4 [shape=box, style="rounded,filled", label="PostgreSQL 18", fillcolor="#F1F5F9", color="#8294A6", fontname="Noto Sans CJK SC", fontsize=10.5, margin="0.16,0.10"];
+p0 -> p1 [style=invis, weight=100];
+p1 -> p2 [style=invis, weight=100];
+p2 -> p3 [style=invis, weight=100];
+p3 -> p4 [style=invis, weight=100];
+{rank=same; r0_0; r0_1; r0_2; r0_3; r0_4;}
+p0 -> r0_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+p1 -> r0_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+p2 -> r0_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+p3 -> r0_3 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+p4 -> r0_4 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r0_0 -> r0_1 [style=invis, weight=100];
+r0_1 -> r0_2 [style=invis, weight=100];
+r0_2 -> r0_3 [style=invis, weight=100];
+r0_3 -> r0_4 [style=invis, weight=100];
+r0_0 -> r0_1 [constraint=false, label="1. POST /hq/agent/runs + JWT", color="#477A9D", fontcolor="#477A9D", style="solid", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r1_0; r1_1; r1_2; r1_3; r1_4;}
+r0_0 -> r1_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r0_1 -> r1_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r0_2 -> r1_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r0_3 -> r1_3 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r0_4 -> r1_4 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r1_0 -> r1_1 [style=invis, weight=100];
+r1_1 -> r1_2 [style=invis, weight=100];
+r1_2 -> r1_3 [style=invis, weight=100];
+r1_3 -> r1_4 [style=invis, weight=100];
+r1_1 -> r1_4 [constraint=false, label="2. current_user / require_hq；写 agent_runs RUNNING", color="#477A9D", fontcolor="#477A9D", style="solid", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r2_0; r2_1; r2_2; r2_3; r2_4;}
+r1_0 -> r2_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r1_1 -> r2_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r1_2 -> r2_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r1_3 -> r2_3 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r1_4 -> r2_4 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r2_0 -> r2_1 [style=invis, weight=100];
+r2_1 -> r2_2 [style=invis, weight=100];
+r2_2 -> r2_3 [style=invis, weight=100];
+r2_3 -> r2_4 [style=invis, weight=100];
+r2_1 -> r2_3 [constraint=false, label="3. MCP Streamable HTTP initialize
+Authorization: Bearer JWT", color="#477A9D", fontcolor="#477A9D", style="solid", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r3_0; r3_1; r3_2; r3_3; r3_4;}
+r2_0 -> r3_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r2_1 -> r3_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r2_2 -> r3_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r2_3 -> r3_3 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r2_4 -> r3_4 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r3_0 -> r3_1 [style=invis, weight=100];
+r3_1 -> r3_2 [style=invis, weight=100];
+r3_2 -> r3_3 [style=invis, weight=100];
+r3_3 -> r3_4 [style=invis, weight=100];
+r3_3 -> r3_1 [constraint=false, label="4. initialize response", color="#4F967E", fontcolor="#4F967E", style="dashed", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r4_0; r4_1; r4_2; r4_3; r4_4;}
+r3_0 -> r4_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r3_1 -> r4_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r3_2 -> r4_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r3_3 -> r4_3 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r3_4 -> r4_4 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r4_0 -> r4_1 [style=invis, weight=100];
+r4_1 -> r4_2 [style=invis, weight=100];
+r4_2 -> r4_3 [style=invis, weight=100];
+r4_3 -> r4_4 [style=invis, weight=100];
+r4_1 -> r4_3 [constraint=false, label="5. list_tools()", color="#477A9D", fontcolor="#477A9D", style="solid", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r5_0; r5_1; r5_2; r5_3; r5_4;}
+r4_0 -> r5_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r4_1 -> r5_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r4_2 -> r5_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r4_3 -> r5_3 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r4_4 -> r5_4 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r5_0 -> r5_1 [style=invis, weight=100];
+r5_1 -> r5_2 [style=invis, weight=100];
+r5_2 -> r5_3 [style=invis, weight=100];
+r5_3 -> r5_4 [style=invis, weight=100];
+r5_3 -> r5_1 [constraint=false, label="6. 返回服务端注册工具列表", color="#4F967E", fontcolor="#4F967E", style="dashed", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r6_0; r6_1; r6_2; r6_3; r6_4;}
+r5_0 -> r6_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r5_1 -> r6_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r5_2 -> r6_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r5_3 -> r6_3 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r5_4 -> r6_4 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r6_0 -> r6_1 [style=invis, weight=100];
+r6_1 -> r6_2 [style=invis, weight=100];
+r6_2 -> r6_3 [style=invis, weight=100];
+r6_3 -> r6_4 [style=invis, weight=100];
+r6_1 -> r6_1 [constraint=false, label="7. 与后端 TOOLS 白名单逐项核对九个工具", color="#A16C2F", fontcolor="#A16C2F", style="dashed", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r7_0; r7_1; r7_2; r7_3; r7_4;}
+r6_0 -> r7_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r6_1 -> r7_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r6_2 -> r7_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r6_3 -> r7_3 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r6_4 -> r7_4 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r7_0 -> r7_1 [style=invis, weight=100];
+r7_1 -> r7_2 [style=invis, weight=100];
+r7_2 -> r7_3 [style=invis, weight=100];
+r7_3 -> r7_4 [style=invis, weight=100];
+r7_1 -> r7_2 [constraint=false, label="8. Chat Completions：messages + tools schema", color="#477A9D", fontcolor="#477A9D", style="solid", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r8_0; r8_1; r8_2; r8_3; r8_4;}
+r7_0 -> r8_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r7_1 -> r8_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r7_2 -> r8_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r7_3 -> r8_3 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r7_4 -> r8_4 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r8_0 -> r8_1 [style=invis, weight=100];
+r8_1 -> r8_2 [style=invis, weight=100];
+r8_2 -> r8_3 [style=invis, weight=100];
+r8_3 -> r8_4 [style=invis, weight=100];
+r8_2 -> r8_1 [constraint=false, label="9. tool_call：固定工具名 + arguments={} ", color="#4F967E", fontcolor="#4F967E", style="dashed", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r9_0; r9_1; r9_2; r9_3; r9_4;}
+r8_0 -> r9_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r8_1 -> r9_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r8_2 -> r9_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r8_3 -> r9_3 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r8_4 -> r9_4 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r9_0 -> r9_1 [style=invis, weight=100];
+r9_1 -> r9_2 [style=invis, weight=100];
+r9_2 -> r9_3 [style=invis, weight=100];
+r9_3 -> r9_4 [style=invis, weight=100];
+r9_1 -> r9_1 [constraint=false, label="10. 校验工具名在白名单且参数必须为空对象", color="#A16C2F", fontcolor="#A16C2F", style="dashed", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r10_0; r10_1; r10_2; r10_3; r10_4;}
+r9_0 -> r10_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r9_1 -> r10_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r9_2 -> r10_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r9_3 -> r10_3 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r9_4 -> r10_4 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r10_0 -> r10_1 [style=invis, weight=100];
+r10_1 -> r10_2 [style=invis, weight=100];
+r10_2 -> r10_3 [style=invis, weight=100];
+r10_3 -> r10_4 [style=invis, weight=100];
+r10_1 -> r10_3 [constraint=false, label="11. call_tool(name, date_from, date_to, store_id)", color="#477A9D", fontcolor="#477A9D", style="solid", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r11_0; r11_1; r11_2; r11_3; r11_4;}
+r10_0 -> r11_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r10_1 -> r11_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r10_2 -> r11_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r10_3 -> r11_3 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r10_4 -> r11_4 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r11_0 -> r11_1 [style=invis, weight=100];
+r11_1 -> r11_2 [style=invis, weight=100];
+r11_2 -> r11_3 [style=invis, weight=100];
+r11_3 -> r11_4 [style=invis, weight=100];
+r11_3 -> r11_4 [constraint=false, label="12. current_user + require_hq；校验门店范围", color="#477A9D", fontcolor="#477A9D", style="solid", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r12_0; r12_1; r12_2; r12_3; r12_4;}
+r11_0 -> r12_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r11_1 -> r12_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r11_2 -> r12_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r11_3 -> r12_3 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r11_4 -> r12_4 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r12_0 -> r12_1 [style=invis, weight=100];
+r12_1 -> r12_2 [style=invis, weight=100];
+r12_2 -> r12_3 [style=invis, weight=100];
+r12_3 -> r12_4 [style=invis, weight=100];
+r12_3 -> r12_4 [constraint=false, label="13. SET TRANSACTION READ ONLY；dispatch_tool 查询", color="#477A9D", fontcolor="#477A9D", style="solid", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r13_0; r13_1; r13_2; r13_3; r13_4;}
+r12_0 -> r13_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r12_1 -> r13_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r12_2 -> r13_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r12_3 -> r13_3 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r12_4 -> r13_4 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r13_0 -> r13_1 [style=invis, weight=100];
+r13_1 -> r13_2 [style=invis, weight=100];
+r13_2 -> r13_3 [style=invis, weight=100];
+r13_3 -> r13_4 [style=invis, weight=100];
+r13_3 -> r13_4 [constraint=false, label="14. ROLLBACK 只读查询事务", color="#477A9D", fontcolor="#477A9D", style="solid", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r14_0; r14_1; r14_2; r14_3; r14_4;}
+r13_0 -> r14_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r13_1 -> r14_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r13_2 -> r14_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r13_3 -> r14_3 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r13_4 -> r14_4 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r14_0 -> r14_1 [style=invis, weight=100];
+r14_1 -> r14_2 [style=invis, weight=100];
+r14_2 -> r14_3 [style=invis, weight=100];
+r14_3 -> r14_4 [style=invis, weight=100];
+r14_3 -> r14_4 [constraint=false, label="15. 独立事务写 audit_logs：MCP_TOOL_READ；COMMIT", color="#477A9D", fontcolor="#477A9D", style="solid", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r15_0; r15_1; r15_2; r15_3; r15_4;}
+r14_0 -> r15_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r14_1 -> r15_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r14_2 -> r15_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r14_3 -> r15_3 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r14_4 -> r15_4 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r15_0 -> r15_1 [style=invis, weight=100];
+r15_1 -> r15_2 [style=invis, weight=100];
+r15_2 -> r15_3 [style=invis, weight=100];
+r15_3 -> r15_4 [style=invis, weight=100];
+r15_4 -> r15_3 [constraint=false, label="16. 返回结构化结果 + scope + mcp_request_id", color="#4F967E", fontcolor="#4F967E", style="dashed", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r16_0; r16_1; r16_2; r16_3; r16_4;}
+r15_0 -> r16_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r15_1 -> r16_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r15_2 -> r16_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r15_3 -> r16_3 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r15_4 -> r16_4 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r16_0 -> r16_1 [style=invis, weight=100];
+r16_1 -> r16_2 [style=invis, weight=100];
+r16_2 -> r16_3 [style=invis, weight=100];
+r16_3 -> r16_4 [style=invis, weight=100];
+r16_3 -> r16_1 [constraint=false, label="17. MCP Client 校验 scope / request_id", color="#4F967E", fontcolor="#4F967E", style="dashed", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r17_0; r17_1; r17_2; r17_3; r17_4;}
+r16_0 -> r17_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r16_1 -> r17_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r16_2 -> r17_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r16_3 -> r17_3 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r16_4 -> r17_4 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r17_0 -> r17_1 [style=invis, weight=100];
+r17_1 -> r17_2 [style=invis, weight=100];
+r17_2 -> r17_3 [style=invis, weight=100];
+r17_3 -> r17_4 [style=invis, weight=100];
+r17_1 -> r17_4 [constraint=false, label="18. 写 agent_tool_calls（transport=MCP）", color="#477A9D", fontcolor="#477A9D", style="solid", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r18_0; r18_1; r18_2; r18_3; r18_4;}
+r17_0 -> r18_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r17_1 -> r18_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r17_2 -> r18_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r17_3 -> r18_3 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r17_4 -> r18_4 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r18_0 -> r18_1 [style=invis, weight=100];
+r18_1 -> r18_2 [style=invis, weight=100];
+r18_2 -> r18_3 [style=invis, weight=100];
+r18_3 -> r18_4 [style=invis, weight=100];
+r18_1 -> r18_2 [constraint=false, label="19. 工具结果追加消息；继续 LangGraph 或最终总结", color="#477A9D", fontcolor="#477A9D", style="solid", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r19_0; r19_1; r19_2; r19_3; r19_4;}
+r18_0 -> r19_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r18_1 -> r19_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r18_2 -> r19_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r18_3 -> r19_3 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r18_4 -> r19_4 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r19_0 -> r19_1 [style=invis, weight=100];
+r19_1 -> r19_2 [style=invis, weight=100];
+r19_2 -> r19_3 [style=invis, weight=100];
+r19_3 -> r19_4 [style=invis, weight=100];
+r19_1 -> r19_4 [constraint=false, label="20. 更新 agent_runs SUCCEEDED / FAILED", color="#477A9D", fontcolor="#477A9D", style="solid", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r20_0; r20_1; r20_2; r20_3; r20_4;}
+r19_0 -> r20_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r19_1 -> r20_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r19_2 -> r20_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r19_3 -> r20_3 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r19_4 -> r20_4 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r20_0 -> r20_1 [style=invis, weight=100];
+r20_1 -> r20_2 [style=invis, weight=100];
+r20_2 -> r20_3 [style=invis, weight=100];
+r20_3 -> r20_4 [style=invis, weight=100];
+r20_1 -> r20_0 [constraint=false, label="21. 返回经营分析回答", color="#4F967E", fontcolor="#4F967E", style="dashed", penwidth=1.35, arrowsize=0.7, minlen=1];
+r20_0 -> end0 [style=dashed, color="#CBD5E1", arrowhead=none]; end0 [shape=plaintext, label="", width=0.01];
+r20_1 -> end1 [style=dashed, color="#CBD5E1", arrowhead=none]; end1 [shape=plaintext, label="", width=0.01];
+r20_2 -> end2 [style=dashed, color="#CBD5E1", arrowhead=none]; end2 [shape=plaintext, label="", width=0.01];
+r20_3 -> end3 [style=dashed, color="#CBD5E1", arrowhead=none]; end3 [shape=plaintext, label="", width=0.01];
+r20_4 -> end4 [style=dashed, color="#CBD5E1", arrowhead=none]; end4 [shape=plaintext, label="", width=0.01];
+note [shape=note, style=filled, fillcolor="#FFF8E8", color="#D6B77A", fontname="Noto Sans CJK SC", fontsize=9, label="Host 固定业务日期与门店范围，模型工具参数 schema 为空对象；MCP Server 只注册 TOOLS 中九个只读工具。审计日志在只读查询事务 rollback 后另开事务提交。"];
+{rank=same; note; end0;}
+}

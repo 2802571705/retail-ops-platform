@@ -1,0 +1,49 @@
+flowchart LR
+  subgraph C[普通用户端]
+    C1[注册登录]
+    C2[门店商品套餐浏览]
+    C3[购物车与创建订单]
+    C4[支付取消与订单查询]
+    C5[积分与优惠券]
+  end
+  subgraph S[门店管理员端]
+    S1[工作台]
+    S2[商品与套餐维护]
+    S3[库存调整]
+    S4[会员与积分维护]
+    S5[优惠券创建发放]
+    S6[柜台下单与履约]
+  end
+  subgraph H[总部管理员端]
+    H1[门店员工管理]
+    H2[销售总览与趋势]
+    H3[七类经营分析]
+    H4[销售商品明细下钻]
+    H5[Agent 经营问答]
+    H6[调价建议与人工审批]
+    H7[补货确认与价格历史]
+  end
+  subgraph X[共享能力]
+    X1[JWT / RBAC]
+    X2[事务与幂等]
+    X3[审计与运行记录]
+    PG[(PostgreSQL 18)]
+  end
+  H5 --> MCP[九个只读 MCP 工具：get_replenishment / get_sku_sales / get_pricing_candidates / get_sales_summary / get_store_performance / get_low_stock_products / get_product_sales / get_promotion_effect / get_price_change_history]
+  MCP --> PG
+  C1 --> X1
+  S1 --> X1
+  H1 --> X1
+  C3 --> X2
+  C4 --> X2
+  S3 --> X2
+  S6 --> X2
+  H6 --> X2
+  H7 --> X2
+  X1 --> PG
+  X2 --> PG
+  X3 --> PG
+  H2 --> PG
+  H3 --> PG
+  H4 --> PG
+  H5 --> X3

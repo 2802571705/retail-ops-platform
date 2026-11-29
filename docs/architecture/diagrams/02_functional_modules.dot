@@ -1,0 +1,76 @@
+digraph RetailOpsModules {
+graph [fontname="Noto Sans CJK SC", fontsize=18, labelloc="t", labeljust="c", bgcolor="#FFFFFF", pad="0.28", nodesep="0.42", ranksep="0.62", splines=ortho, compound=true];
+node [fontname="Noto Sans CJK SC", fontsize=10.5, shape=box, style="rounded,filled", color="#CBD5E1", fillcolor="#F8FAFC", fontcolor="#18313F", penwidth=1.15, margin="0.16,0.10"];
+edge [fontname="Noto Sans CJK SC", fontsize=9, color="#64748B", fontcolor="#475569", penwidth=1.15, arrowsize=0.72];
+rankdir=LR;
+label="02｜RetailOps 功能模块图（按三类角色与后端路由归纳）";
+subgraph cluster_consumer { label="普通用户端"; color="#6B9BC2"; style="rounded";
+  c1 [label="注册 / 登录 / 当前身份
+/auth/*", fillcolor="#EAF3FB"];
+  c2 [label="门店 / 商品 / 套餐浏览
+/stores /catalog /bundles", fillcolor="#EAF3FB"];
+  c3 [label="购物车 / 创建订单
+/orders", fillcolor="#EAF3FB"];
+  c4 [label="支付 / 取消 / 订单查询
+/orders/{order_id}/pay | /orders/{order_id}/cancel", fillcolor="#EAF3FB"];
+  c5 [label="会员积分 / 我的优惠券
+/me/points /me/coupons", fillcolor="#EAF3FB"];
+}
+subgraph cluster_store { label="门店管理员端"; color="#4F967E"; style="rounded";
+  s1 [label="门店工作台
+/admin/me/store", fillcolor="#E8F5F1"];
+  s2 [label="商品与套餐维护
+/admin/stores/{store_id}/products | /admin/stores/{store_id}/bundles", fillcolor="#E8F5F1"];
+  s3 [label="库存查询 / 调整
+/admin/stores/{store_id}/inventory | /admin/stores/{store_id}/stock-adjustments", fillcolor="#E8F5F1"];
+  s4 [label="会员查询 / 积分调整
+/admin/stores/{store_id}/members | /admin/stores/{store_id}/points-adjustments", fillcolor="#E8F5F1"];
+  s5 [label="优惠券模板 / 发放
+/admin/coupon-templates | /admin/coupons/issue", fillcolor="#E8F5F1"];
+  s6 [label="柜台代下单 / 订单履约
+/stores/{store_id}/counter-orders | /orders/{order_id}/complete", fillcolor="#E8F5F1"];
+}
+subgraph cluster_hq { label="总部管理员端"; color="#9674B6"; style="rounded";
+  h1 [label="门店 / 员工管理
+/hq/stores | /hq/employees", fillcolor="#F4EDFA"];
+  h2 [label="销售总览 / 销售趋势
+/hq/analytics/sales
+/hq/analytics/sales-trend", fillcolor="#F4EDFA"];
+  h3 [label="七类经营分析
+门店 / 商品 / 会员 / 员工
+促销 / 库存 / 销售", fillcolor="#F4EDFA"];
+  h4 [label="销售明细下钻
+/analytics/sales-detail", fillcolor="#F4EDFA"];
+  h5 [label="Agent 经营问答
+/hq/agent/runs", fillcolor="#F4EDFA"];
+  h6 [label="调价建议 / 人工审批
+/hq/agent/recommendations | /hq/agent/recommendations/{rec_id}/review", fillcolor="#F4EDFA"];
+  h7 [label="补货确认 / 价格历史
+/hq/agent/replenishments | /hq/agent/price-history", fillcolor="#F4EDFA"];
+}
+subgraph cluster_shared { label="共享业务能力与数据层"; color="#C28A42"; style="rounded,dashed";
+  auth [label="JWT 身份认证 / RBAC
+角色与门店范围校验", fillcolor="#FFF5E8"];
+  tx [label="订单与库存事务
+幂等键 / 行锁 / 条件更新
+支付、积分、优惠券、流水", fillcolor="#FFF5E8"];
+  audit [label="审计日志 / Agent 运行记录
+agent_runs / agent_tool_calls", fillcolor="#FFF5E8"];
+  db [shape=cylinder,label="PostgreSQL 18
+23 张业务表",fillcolor="#EAF3FB",color="#4F83B2"];
+}
+agenttools [label="MCP 九个只读工具（TOOLS 白名单）
+get_replenishment · get_sku_sales
+get_pricing_candidates · get_sales_summary
+get_store_performance · get_low_stock_products
+get_product_sales · get_promotion_effect
+get_price_change_history", fillcolor="#FFF5E8", color="#C28A42"];
+{rank=same; c1; s1; h1;}
+c1 -> auth [style=dashed]; s1 -> auth [style=dashed]; h1 -> auth [style=dashed];
+c3 -> tx; c4 -> tx; s3 -> tx; s6 -> tx; h6 -> tx; h7 -> tx;
+h5 -> agenttools [label="LangGraph + MCP"];
+agenttools -> db [label="只读经营查询"];
+auth -> db [style=dotted]; tx -> db; audit -> db;
+h2 -> db; h3 -> db; h4 -> db; s2 -> db; s4 -> db; s5 -> db; c2 -> db; c5 -> db;
+h5 -> audit [label="运行 / 工具记录"];
+}

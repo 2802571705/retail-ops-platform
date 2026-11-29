@@ -1,0 +1,59 @@
+digraph RetailOpsDocker {
+graph [fontname="Noto Sans CJK SC", fontsize=18, labelloc="t", labeljust="c", bgcolor="#FFFFFF", pad="0.28", nodesep="0.42", ranksep="0.62", splines=ortho, compound=true];
+node [fontname="Noto Sans CJK SC", fontsize=10.5, shape=box, style="rounded,filled", color="#CBD5E1", fillcolor="#F8FAFC", fontcolor="#18313F", penwidth=1.15, margin="0.16,0.10"];
+edge [fontname="Noto Sans CJK SC", fontsize=9, color="#64748B", fontcolor="#475569", penwidth=1.15, arrowsize=0.72];
+rankdir=TB;
+label="03｜Docker Compose 部署架构图（docker-compose.yml + compose.deploy.yml）";
+subgraph cluster_host { label="Windows 宿主机"; color="#CBD5E1"; style="rounded,dashed";
+  browser [label="用户浏览器", fillcolor="#EAF3FB"];
+  hostweb [label="127.0.0.1:${WEB_PORT:-5173}", fillcolor="#E8F5F1"];
+  hostdb [label="127.0.0.1:${POSTGRES_PORT:-5432}", fillcolor="#EAF3FB"];
+}
+subgraph cluster_net { label="Compose 默认网络（内部服务名解析）"; color="#8BA6B8"; style="rounded";
+  subgraph cluster_fe { label="frontend 服务"; color="#4F967E"; style="rounded";
+    fe_build [label="Node 22 Alpine
+构建阶段：npm ci / npm run build", fillcolor="#F1F5F9"];
+    nginx [label="Nginx 1.28 Alpine
+静态 dist + /api 反向代理
+容器端口 80", fillcolor="#E8F5F1", color="#4F967E"];
+    fe_build -> nginx [label="多阶段构建 / dist"];
+  }
+  subgraph cluster_be { label="backend / migrate / mcp：同一 backend 镜像构建"; color="#5B8DB8"; style="rounded";
+    backend [label="backend 服务
+Uvicorn app.main:app
+0.0.0.0:8000 · workers=1
+不映射宿主机端口", fillcolor="#EAF3FB", color="#5B8DB8"];
+    mcp [label="mcp 服务
+python -m app.api.mcp_server
+0.0.0.0:8003
+不映射宿主机端口", fillcolor="#FFF5E8", color="#C28A42"];
+    migrate [label="migrate 服务（一次性）
+python -m alembic upgrade head
+成功退出", fillcolor="#F1F5F9"];
+  }
+  db [shape=cylinder,label="db 服务
+PostgreSQL 18
+5432",fillcolor="#EAF3FB",color="#4F83B2"];
+  volume [shape=folder,label="命名卷 retailops_pgdata
+/var/lib/postgresql",fillcolor="#F4EDFA",color="#9674B6"];
+  nginx -> backend [label="/api/*：rewrite 去掉 /api
+proxy_pass backend:8000"];
+  backend -> mcp [label="MCP_URL=http://mcp:8003/mcp
+Streamable HTTP"];
+  backend -> db [label="DATABASE_URL / SQLAlchemy"];
+  mcp -> db [label="DATABASE_URL / SQLAlchemy"];
+  migrate -> db [label="Alembic DDL"];
+  db -> volume [dir=both,label="数据持久化"];
+  migrate -> backend [style=dashed,arrowhead=none,label="service_completed_successfully",constraint=false];
+  migrate -> mcp [style=dashed,arrowhead=none,label="service_completed_successfully",constraint=false];
+  backend -> mcp [style=dashed,arrowhead=none,label="backend depends_on mcp started",constraint=false];
+  backend -> db [style=dashed,arrowhead=none,label="db service_healthy",constraint=false];
+}
+llm [label="学校大模型 API
+HTTPS 出站
+LLM_API_URL / KEY / MODEL",fillcolor="#FFF5E8",color="#C28A42"];
+browser -> hostweb [label="HTTP"];
+hostweb -> nginx [label="端口发布"];
+hostdb -> db [label="数据库客户端端口发布"];
+backend -> llm [label="模型请求（出站）",style=dashed];
+}

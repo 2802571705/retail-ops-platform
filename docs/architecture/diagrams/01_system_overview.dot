@@ -1,0 +1,62 @@
+digraph RetailOpsSystem {
+graph [fontname="Noto Sans CJK SC", fontsize=18, labelloc="t", labeljust="c", bgcolor="#FFFFFF", pad="0.28", nodesep="0.42", ranksep="0.62", splines=ortho, compound=true];
+node [fontname="Noto Sans CJK SC", fontsize=10.5, shape=box, style="rounded,filled", color="#CBD5E1", fillcolor="#F8FAFC", fontcolor="#18313F", penwidth=1.15, margin="0.16,0.10"];
+edge [fontname="Noto Sans CJK SC", fontsize=9, color="#64748B", fontcolor="#475569", penwidth=1.15, arrowsize=0.72];
+rankdir=LR;
+label="01｜RetailOps 系统总体架构图（源码基准：main@d397eff）";
+subgraph cluster_users { label="访问角色"; color="#CBD5E1"; style="rounded,dashed";
+  consumer [label="普通用户
+浏览商品 / 下单 / 会员权益", fillcolor="#EAF3FB", color="#5B8DB8"];
+  store_admin [label="门店管理员
+门店运营 / 柜台履约", fillcolor="#EAF3FB", color="#5B8DB8"];
+  hq_admin [label="总部管理员
+经营分析 / Agent 审批", fillcolor="#EAF3FB", color="#5B8DB8"];
+  browser [label="浏览器
+React + TypeScript", fillcolor="#E8F5F1", color="#4F967E"];
+  consumer -> browser; store_admin -> browser; hq_admin -> browser;
+}
+subgraph cluster_compose { label="Docker Compose 内部网络"; color="#8BA6B8"; style="rounded";
+  nginx [label="frontend 容器
+Nginx :80
+静态资源 + /api 反向代理", fillcolor="#E8F5F1", color="#4F967E"];
+  subgraph cluster_backend { label="backend 容器（Python 3.13）"; color="#9BB7D0"; style="rounded";
+    api [label="FastAPI
+JWT / RBAC / 业务 API
+订单、门店、总部、会员、分析", fillcolor="#EAF3FB", color="#5B8DB8"];
+    agent [label="Agent Host
+/hq/agent
+LangGraph + LLM Client", fillcolor="#F4EDFA", color="#9674B6"];
+    mcp_client [label="MCP Client
+Streamable HTTP
+工具发现 / 参数补齐 / 结果校验", fillcolor="#F4EDFA", color="#9674B6"];
+    api -> agent [label="总部授权的经营问答"];
+    agent -> mcp_client [label="工具请求"];
+  }
+  mcp [label="mcp 容器
+同一 backend 镜像
+FastMCP :8003（仅内部网络）
+9 个只读经营工具", fillcolor="#FFF5E8", color="#C28A42"];
+  migrate [label="migrate 一次性容器
+Alembic upgrade head
+迁移成功后退出", fillcolor="#F1F5F9", color="#8294A6"];
+  db [shape=cylinder, label="PostgreSQL 18
+业务数据 / Agent 记录 / 审计
+retailops_pgdata 持久化卷", fillcolor="#EAF3FB", color="#4F83B2"];
+  nginx -> api [label="/api/* 去除 /api 前缀
+代理 backend:8000"];
+  mcp_client -> mcp [label="http://mcp:8003/mcp
+Bearer JWT"];
+  api -> db [label="SQLAlchemy / psycopg"];
+  mcp -> db [label="只读查询事务
+独立审计写事务"];
+  migrate -> db [label="建表 / 迁移"];
+}
+llm [label="学校大模型 API
+Chat Completions
+HTTPS 出站", fillcolor="#FFF5E8", color="#C28A42"];
+agent -> llm [label="模型请求 / 工具调用
+HTTPS", style=dashed];
+browser -> nginx [label="HTTP
+localhost:${WEB_PORT}"];
+{rank=same; consumer; store_admin; hq_admin;}
+}

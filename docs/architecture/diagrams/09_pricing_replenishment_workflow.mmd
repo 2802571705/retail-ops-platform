@@ -1,0 +1,31 @@
+flowchart TB
+  subgraph PRICE[A. 调价建议与人工审批]
+    P0[MCP：get_pricing_candidates 只读查询]
+    P1[POST /hq/agent/recommendations：Idempotency-Key + require_hq]
+    P2[锁定 store_products SKU；核对价格版本]
+    P3{指标、规则、可选 Agent 证据仍有效？}
+    P4[写 price_recommendations + metrics_snapshot + audit；COMMIT 为 PENDING]
+    P5[总部人工 POST /hq/agent/recommendations/{rec_id}/review；锁 recommendation]
+    P6{审批结果与当前价格版本 / 规则？}
+    P7[更新售价与 price_version；写 store_price_changes；状态 APPROVED；COMMIT]
+    P8[状态 REJECTED；审计；COMMIT]
+    P9[状态 STALE；审计；COMMIT；返回冲突]
+    P0 --> P1 --> P2 --> P3
+    P3 -->|有效| P4 --> P5 --> P6
+    P3 -->|无效| P9
+    P6 -->|批准且复核通过| P7
+    P6 -->|拒绝| P8
+    P6 -->|批准但依据已变化| P9
+  end
+  subgraph RESTOCK[B. 补货确认]
+    R0[MCP：get_replenishment 只读建议]
+    R1[总部确认 POST /hq/agent/replenishments + 幂等键]
+    R2[校验 date_to 为昨天；可选核对 Agent 证据]
+    R3[SELECT inventory FOR UPDATE；重算补货量]
+    R4{expected_stock 与建议量仍匹配？}
+    R5[UPDATE inventory；INSERT RESTOCK inventory_ledger；审计；COMMIT]
+    R6[STOCK_RULE_CHANGED；ROLLBACK；重新查询]
+    R0 --> R1 --> R2 --> R3 --> R4
+    R4 -->|是| R5
+    R4 -->|否| R6
+  end

@@ -1,0 +1,40 @@
+digraph InventoryConcurrency {
+graph [fontname="Noto Sans CJK SC", fontsize=18, labelloc="t", labeljust="c", bgcolor="#FFFFFF", pad="0.28", nodesep="0.42", ranksep="0.62", splines=ortho, compound=true];
+node [fontname="Noto Sans CJK SC", fontsize=10.5, shape=box, style="rounded,filled", color="#CBD5E1", fillcolor="#F8FAFC", fontcolor="#18313F", penwidth=1.15, margin="0.16,0.10"];
+edge [fontname="Noto Sans CJK SC", fontsize=9, color="#64748B", fontcolor="#475569", penwidth=1.15, arrowsize=0.72];
+rankdir=TB;
+label="05｜并发库存扣减时序图（条件 UPDATE + PostgreSQL 行锁）";
+subgraph cluster_t1 {label="事务 T1：订单 A 支付";color="#4F967E";style="rounded";
+ a1[label="读取订单组件
+汇总 SKU 数量 q1",fillcolor="#E8F5F1"];
+ a2[label="UPDATE inventory
+WHERE available_qty >= q1
+SET available_qty = available_qty - q1",fillcolor="#E8F5F1"];
+ a3[label="rowcount = 1
+写 SALE 库存流水",fillcolor="#E8F5F1"];
+ a4[label="COMMIT",fillcolor="#E8F5F1"];
+ a1->a2->a3->a4;
+}
+subgraph cluster_t2 {label="事务 T2：订单 B 支付（同时竞争同一 SKU）";color="#C28A42";style="rounded";
+ b1[label="读取订单组件
+汇总 SKU 数量 q2",fillcolor="#FFF5E8"];
+ b2[label="执行同一库存行的条件 UPDATE
+等待 T1 持有的行锁",fillcolor="#FFF5E8"];
+ b3[label="T1 提交后重新检查 WHERE 条件",fillcolor="#FFF5E8"];
+ b4[label="rowcount = 0
+返回 OUT_OF_STOCK",fillcolor="#FCECEC",color="#C05A55"];
+ b5[label="ROLLBACK 当前支付事务",fillcolor="#FCECEC",color="#C05A55"];
+ b1->b2->b3->b4->b5;
+}
+stock [shape=cylinder,label="inventory 单行
+(store_id, product_id)
+available_qty = S",fillcolor="#EAF3FB",color="#4F83B2"];
+a2 -> stock [label="先获得行锁 / 条件满足"];
+stock -> a3 [label="库存扣减成功"];
+b2 -> stock [label="等待同一行锁"];
+stock -> b3 [label="T1 COMMIT 后唤醒"];
+rule [shape=note,label="100 个请求竞争同一 SKU：数据库逐个串行化该库存行的更新。
+仅当剩余库存满足本次 qty 时 rowcount=1；否则 rowcount=0。
+多 SKU 先按 product_id 排序更新；任一 SKU 失败，前面已扣减的 SKU 也随事务回滚。",fillcolor="#FFF8E8",color="#D6B77A"];
+a4 -> rule [style=dashed,arrowhead=none]; b5 -> rule [style=dashed,arrowhead=none];
+}

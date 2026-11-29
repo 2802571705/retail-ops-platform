@@ -1,0 +1,13 @@
+flowchart LR
+  U1[普通用户] --> B[浏览器 React + TypeScript]
+  U2[门店管理员] --> B
+  U3[总部管理员] --> B
+  B --> N[Nginx 前端容器]
+  N -->|/api 去前缀| API[FastAPI backend 容器]
+  API --> PG[(PostgreSQL 18 持久化卷)]
+  API --> HOST[Agent Host / LangGraph]
+  HOST --> LLM[学校 Chat Completions API]
+  HOST --> CLIENT[MCP Client]
+  CLIENT -->|Streamable HTTP / Bearer JWT| MCP[MCP Server 独立容器]
+  MCP -->|只读查询 + 独立审计| PG
+  MIG[Alembic migrate 一次性容器] --> PG

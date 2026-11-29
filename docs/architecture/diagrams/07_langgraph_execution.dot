@@ -1,0 +1,42 @@
+digraph LangGraphExecution {
+graph [fontname="Noto Sans CJK SC", fontsize=18, labelloc="t", labeljust="c", bgcolor="#FFFFFF", pad="0.28", nodesep="0.42", ranksep="0.62", splines=ortho, compound=true];
+node [fontname="Noto Sans CJK SC", fontsize=10.5, shape=box, style="rounded,filled", color="#CBD5E1", fillcolor="#F8FAFC", fontcolor="#18313F", penwidth=1.15, margin="0.16,0.10"];
+edge [fontname="Noto Sans CJK SC", fontsize=9, color="#64748B", fontcolor="#475569", penwidth=1.15, arrowsize=0.72];
+rankdir=TB;
+label="07｜LangGraph Agent 执行图（agent_graph.py）";
+start[shape=oval,label="START",fillcolor="#E8F5F1",color="#4F967E"];
+model[label="model 节点
+invoke_model(state)
+调用学校 Chat Completions
+更新 rounds / requested / answer / error",fillcolor="#EAF3FB",color="#5B8DB8"];
+route[shape=diamond,label="route(state)
+requested 且无 error？",fillcolor="#FFF5E8",color="#C28A42"];
+tools[label="tools 节点
+execute_tools(state)
+逐个执行工具请求
+更新 calls / successful / messages",fillcolor="#F4EDFA",color="#9674B6"];
+mcp[label="execute_tool_async
+MCP Client → MCP Server
+校验工具白名单与空参数",fillcolor="#FFF5E8",color="#C28A42"];
+log[label="写 agent_tool_calls
+记录参数范围、结果、耗时、状态",fillcolor="#F1F5F9"];
+end[shape=oval,label="END
+返回 answer / error",fillcolor="#E8F5F1",color="#4F967E"];
+err[shape=note,label="无工具证据：NO_TOOL_EVIDENCE
+空回答：EMPTY_ANSWER
+轮次耗尽：ROUND_LIMIT
+工具预算耗尽：TOOL_LIMIT
+异常由 Agent Host 归一化处理",fillcolor="#FCECEC",color="#C05A55"];
+start->model->route;
+route->tools[label="是：有工具请求"];
+route->end[label="否：无工具请求或错误"];
+tools->mcp->log->model[label="工具结果追加到 messages
+回到模型继续推理",color="#9674B6"];
+route->err[style=dashed,label="终止原因"];
+err->end[style=dashed];
+limit[shape=note,label="MAX_ROUNDS = 4
+MAX_TOOLS = 6
+达到最后一轮或工具预算时，model_call 强制 tool_choice='none'。
+Agent 问答另有进程 Semaphore(2) 与 PostgreSQL advisory lock 两个全局槽位。",fillcolor="#FFF8E8",color="#D6B77A"];
+model->limit[style=dashed,arrowhead=none];
+}

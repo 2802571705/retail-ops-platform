@@ -1,0 +1,21 @@
+sequenceDiagram
+  participant U as 消费者浏览器
+  participant API as FastAPI orders.py
+  participant DB as PostgreSQL 18
+  U->>API: POST /orders + JWT + Idempotency-Key
+  API->>DB: SHA-256(payload)；INSERT 幂等键 ON CONFLICT DO NOTHING
+  DB-->>API: 新请求 / 已完成请求 / 键冲突
+  API->>DB: 校验门店、商品套餐、售价版本、优惠券、积分
+  API->>DB: INSERT orders、order_items、order_item_components
+  API->>DB: 幂等标记 COMPLETED；COMMIT 建单事务
+  Note over API,DB: 建单阶段不扣库存
+  U->>API: POST /orders/{id}/pay + Idempotency-Key
+  API->>DB: SELECT orders FOR UPDATE + claim_key
+  API->>DB: 聚合 order_item_components SKU 数量
+  API->>DB: 条件扣库存 available_qty >= qty
+  API->>DB: 锁优惠券与积分账户，核销 / 扣减 / 赚取积分
+  API->>DB: INSERT payments；orders.status = PAID
+  API->>DB: COMMIT 支付事务
+  DB-->>API: 提交成功
+  API-->>U: 返回最终订单状态
+  Note over U,DB: 支付与取消共用订单行锁；仅待支付订单可取消；异常统一回滚

@@ -1,0 +1,49 @@
+digraph Idempotency {
+graph [fontname="Noto Sans CJK SC", fontsize=18, labelloc="t", labeljust="c", bgcolor="#FFFFFF", pad="0.28", nodesep="0.42", ranksep="0.62", splines=ortho, compound=true];
+node [fontname="Noto Sans CJK SC", fontsize=10.5, shape=box, style="rounded,filled", color="#CBD5E1", fillcolor="#F8FAFC", fontcolor="#18313F", penwidth=1.15, margin="0.16,0.10"];
+edge [fontname="Noto Sans CJK SC", fontsize=9, color="#64748B", fontcolor="#475569", penwidth=1.15, arrowsize=0.72];
+rankdir=TB;
+label="06｜幂等控制与事务回滚流程图（claim_key 实际实现）";
+start[shape=oval,label="收到写请求
+actor_id / scope / key / payload",fillcolor="#EAF3FB"];
+hash[label="计算 SHA-256(payload)",fillcolor="#F1F5F9"];
+insert[label="INSERT idempotency_requests
+ON CONFLICT DO NOTHING
+RETURNING id",fillcolor="#EAF3FB"];
+newq[shape=diamond,label="是否成功插入新键？",fillcolor="#FFF5E8",color="#C28A42"];
+old[label="读取已存在的幂等记录",fillcolor="#F1F5F9"];
+compare[shape=diamond,label="payload_hash 是否一致？",fillcolor="#FFF5E8",color="#C28A42"];
+conflict[label="返回 IDEMPOTENCY_CONFLICT
+不执行新业务写入",fillcolor="#FCECEC",color="#C05A55"];
+complete[shape=diamond,label="旧记录是否 COMPLETED
+且 resource_id 非空？",fillcolor="#FFF5E8",color="#C28A42"];
+replay[label="返回原 resource_id 对应业务对象
+幂等重放",fillcolor="#E8F5F1",color="#4F967E"];
+stateerr[label="返回请求未完成 / 状态冲突",fillcolor="#FCECEC",color="#C05A55"];
+work[label="执行订单 / 支付 / 调价 / 补货业务
+业务写入与幂等标记处于同一事务",fillcolor="#EAF3FB"];
+mark[label="写入 resource_id
+status = COMPLETED",fillcolor="#EAF3FB"];
+commit[shape=oval,label="COMMIT
+业务数据与幂等结果一起持久化",fillcolor="#E8F5F1",color="#4F967E"];
+error[shape=diamond,label="中途是否发生异常？",fillcolor="#FFF5E8",color="#C28A42"];
+rollback[shape=oval,label="ROLLBACK
+业务写入与本次新幂等键一起撤销",fillcolor="#FCECEC",color="#C05A55"];
+start->hash->insert->newq;
+newq->work[label="是"];
+newq->old[label="否"];
+old->compare;
+compare->conflict[label="否"];
+compare->complete[label="是"];
+complete->replay[label="是"];
+complete->stateerr[label="否"];
+work->mark->error;
+error->commit[label="否"];
+error->rollback[label="是"];
+subgraph cluster_note {label="关键边界";style="rounded,dashed";color="#CBD5E1";
+ note[shape=note,label="IN_PROGRESS 不单独提交。
+若业务事务失败，插入的幂等记录也会回滚；
+同一 key + 同一 payload 可安全重试。",fillcolor="#FFF8E8",color="#D6B77A"];
+}
+commit->note[style=dashed,arrowhead=none];rollback->note[style=dashed,arrowhead=none];
+}

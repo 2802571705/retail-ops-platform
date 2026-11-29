@@ -1,0 +1,134 @@
+digraph Sequence {
+graph [fontname="Noto Sans CJK SC", fontsize=18, labelloc="t", labeljust="c", bgcolor="#FFFFFF", pad="0.28", nodesep="0.42", ranksep="0.62", splines=ortho, compound=true];
+node [fontname="Noto Sans CJK SC", fontsize=10.5, shape=box, style="rounded,filled", color="#CBD5E1", fillcolor="#F8FAFC", fontcolor="#18313F", penwidth=1.15, margin="0.16,0.10"];
+edge [fontname="Noto Sans CJK SC", fontsize=9, color="#64748B", fontcolor="#475569", penwidth=1.15, arrowsize=0.72];
+rankdir=TB;
+label="04｜订单创建与支付时序图";
+graph [ranksep="0.50", nodesep="0.50", splines=polyline];
+node [shape=point, width=0.06, height=0.06, label="", color="#94A3B8", fillcolor="#94A3B8", style=filled];
+{rank=same; p0; p1; p2;}
+p0 [shape=box, style="rounded,filled", label="消费者浏览器", fillcolor="#EAF3FB", color="#5B8DB8", fontname="Noto Sans CJK SC", fontsize=10.5, margin="0.16,0.10"];
+p1 [shape=box, style="rounded,filled", label="FastAPI orders.py", fillcolor="#E8F5F1", color="#4F967E", fontname="Noto Sans CJK SC", fontsize=10.5, margin="0.16,0.10"];
+p2 [shape=box, style="rounded,filled", label="PostgreSQL 18", fillcolor="#FFF5E8", color="#C28A42", fontname="Noto Sans CJK SC", fontsize=10.5, margin="0.16,0.10"];
+p0 -> p1 [style=invis, weight=100];
+p1 -> p2 [style=invis, weight=100];
+{rank=same; r0_0; r0_1; r0_2;}
+p0 -> r0_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+p1 -> r0_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+p2 -> r0_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r0_0 -> r0_1 [style=invis, weight=100];
+r0_1 -> r0_2 [style=invis, weight=100];
+r0_0 -> r0_1 [constraint=false, label="1. POST /orders
+JWT + Idempotency-Key", color="#477A9D", fontcolor="#477A9D", style="solid", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r1_0; r1_1; r1_2;}
+r0_0 -> r1_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r0_1 -> r1_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r0_2 -> r1_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r1_0 -> r1_1 [style=invis, weight=100];
+r1_1 -> r1_2 [style=invis, weight=100];
+r1_1 -> r1_2 [constraint=false, label="2. claim_key：SHA-256 + INSERT ON CONFLICT", color="#477A9D", fontcolor="#477A9D", style="solid", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r2_0; r2_1; r2_2;}
+r1_0 -> r2_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r1_1 -> r2_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r1_2 -> r2_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r2_0 -> r2_1 [style=invis, weight=100];
+r2_1 -> r2_2 [style=invis, weight=100];
+r2_2 -> r2_1 [constraint=false, label="3. 新请求 / 已完成重放 / 键冲突", color="#4F967E", fontcolor="#4F967E", style="dashed", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r3_0; r3_1; r3_2;}
+r2_0 -> r3_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r2_1 -> r3_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r2_2 -> r3_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r3_0 -> r3_1 [style=invis, weight=100];
+r3_1 -> r3_2 [style=invis, weight=100];
+r3_1 -> r3_2 [constraint=false, label="4. 校验营业门店、商品、套餐、价格版本", color="#477A9D", fontcolor="#477A9D", style="solid", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r4_0; r4_1; r4_2;}
+r3_0 -> r4_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r3_1 -> r4_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r3_2 -> r4_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r4_0 -> r4_1 [style=invis, weight=100];
+r4_1 -> r4_2 [style=invis, weight=100];
+r4_1 -> r4_2 [constraint=false, label="5. 校验优惠券与当前积分余额", color="#477A9D", fontcolor="#477A9D", style="solid", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r5_0; r5_1; r5_2;}
+r4_0 -> r5_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r4_1 -> r5_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r4_2 -> r5_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r5_0 -> r5_1 [style=invis, weight=100];
+r5_1 -> r5_2 [style=invis, weight=100];
+r5_1 -> r5_2 [constraint=false, label="6. INSERT orders + order_items + components", color="#477A9D", fontcolor="#477A9D", style="solid", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r6_0; r6_1; r6_2;}
+r5_0 -> r6_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r5_1 -> r6_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r5_2 -> r6_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r6_0 -> r6_1 [style=invis, weight=100];
+r6_1 -> r6_2 [style=invis, weight=100];
+r6_1 -> r6_2 [constraint=false, label="7. 幂等标记写入 resource_id / COMPLETED", color="#477A9D", fontcolor="#477A9D", style="solid", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r7_0; r7_1; r7_2;}
+r6_0 -> r7_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r6_1 -> r7_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r6_2 -> r7_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r7_0 -> r7_1 [style=invis, weight=100];
+r7_1 -> r7_2 [style=invis, weight=100];
+r7_1 -> r7_2 [constraint=false, label="8. COMMIT 建单事务（此时不扣库存）", color="#477A9D", fontcolor="#477A9D", style="solid", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r8_0; r8_1; r8_2;}
+r7_0 -> r8_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r7_1 -> r8_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r7_2 -> r8_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r8_0 -> r8_1 [style=invis, weight=100];
+r8_1 -> r8_2 [style=invis, weight=100];
+r8_0 -> r8_1 [constraint=false, label="9. POST /orders/{id}/pay
+JWT + Idempotency-Key", color="#477A9D", fontcolor="#477A9D", style="solid", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r9_0; r9_1; r9_2;}
+r8_0 -> r9_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r8_1 -> r9_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r8_2 -> r9_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r9_0 -> r9_1 [style=invis, weight=100];
+r9_1 -> r9_2 [style=invis, weight=100];
+r9_1 -> r9_2 [constraint=false, label="10. SELECT orders FOR UPDATE + claim_key", color="#477A9D", fontcolor="#477A9D", style="solid", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r10_0; r10_1; r10_2;}
+r9_0 -> r10_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r9_1 -> r10_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r9_2 -> r10_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r10_0 -> r10_1 [style=invis, weight=100];
+r10_1 -> r10_2 [style=invis, weight=100];
+r10_1 -> r10_2 [constraint=false, label="11. 聚合 order_item_components 的 SKU 消耗量", color="#477A9D", fontcolor="#477A9D", style="solid", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r11_0; r11_1; r11_2;}
+r10_0 -> r11_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r10_1 -> r11_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r10_2 -> r11_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r11_0 -> r11_1 [style=invis, weight=100];
+r11_1 -> r11_2 [style=invis, weight=100];
+r11_1 -> r11_2 [constraint=false, label="12. 条件 UPDATE inventory：available_qty >= qty", color="#477A9D", fontcolor="#477A9D", style="solid", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r12_0; r12_1; r12_2;}
+r11_0 -> r12_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r11_1 -> r12_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r11_2 -> r12_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r12_0 -> r12_1 [style=invis, weight=100];
+r12_1 -> r12_2 [style=invis, weight=100];
+r12_1 -> r12_2 [constraint=false, label="13. 锁券 / 锁积分账户；核销券、扣/赚积分", color="#477A9D", fontcolor="#477A9D", style="solid", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r13_0; r13_1; r13_2;}
+r12_0 -> r13_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r12_1 -> r13_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r12_2 -> r13_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r13_0 -> r13_1 [style=invis, weight=100];
+r13_1 -> r13_2 [style=invis, weight=100];
+r13_1 -> r13_2 [constraint=false, label="14. INSERT payments；订单状态改为 PAID", color="#477A9D", fontcolor="#477A9D", style="solid", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r14_0; r14_1; r14_2;}
+r13_0 -> r14_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r13_1 -> r14_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r13_2 -> r14_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r14_0 -> r14_1 [style=invis, weight=100];
+r14_1 -> r14_2 [style=invis, weight=100];
+r14_1 -> r14_2 [constraint=false, label="15. COMMIT：订单、库存、券、积分、支付流水", color="#477A9D", fontcolor="#477A9D", style="solid", penwidth=1.35, arrowsize=0.7, minlen=1];
+{rank=same; r15_0; r15_1; r15_2;}
+r14_0 -> r15_0 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r14_1 -> r15_1 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r14_2 -> r15_2 [style=dashed, color="#CBD5E1", arrowhead=none, penwidth=1.0];
+r15_0 -> r15_1 [style=invis, weight=100];
+r15_1 -> r15_2 [style=invis, weight=100];
+r15_2 -> r15_1 [constraint=false, label="16. 返回订单及最终支付状态", color="#4F967E", fontcolor="#4F967E", style="dashed", penwidth=1.35, arrowsize=0.7, minlen=1];
+r15_0 -> end0 [style=dashed, color="#CBD5E1", arrowhead=none]; end0 [shape=plaintext, label="", width=0.01];
+r15_1 -> end1 [style=dashed, color="#CBD5E1", arrowhead=none]; end1 [shape=plaintext, label="", width=0.01];
+r15_2 -> end2 [style=dashed, color="#CBD5E1", arrowhead=none]; end2 [shape=plaintext, label="", width=0.01];
+note [shape=note, style=filled, fillcolor="#FFF8E8", color="#D6B77A", fontname="Noto Sans CJK SC", fontsize=9, label="建单与支付是两个独立事务。取消接口同样先锁订单行，仅允许 PENDING_PAYMENT；支付与取消通过同一订单行锁串行化。任何支付异常均 rollback。"];
+{rank=same; note; end0;}
+}

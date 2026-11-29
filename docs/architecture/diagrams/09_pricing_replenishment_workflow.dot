@@ -1,0 +1,61 @@
+digraph PriceReplenishment {
+graph [fontname="Noto Sans CJK SC", fontsize=18, labelloc="t", labeljust="c", bgcolor="#FFFFFF", pad="0.28", nodesep="0.42", ranksep="0.62", splines=ortho, compound=true];
+node [fontname="Noto Sans CJK SC", fontsize=10.5, shape=box, style="rounded,filled", color="#CBD5E1", fillcolor="#F8FAFC", fontcolor="#18313F", penwidth=1.15, margin="0.16,0.10"];
+edge [fontname="Noto Sans CJK SC", fontsize=9, color="#64748B", fontcolor="#475569", penwidth=1.15, arrowsize=0.72];
+rankdir=TB;
+label="09｜调价审批与补货业务流程图（Agent 建议只读，业务写入由总部接口执行）";
+subgraph cluster_price { label="A. 调价建议与人工审批"; color="#9674B6"; style="rounded";
+ p0[label="MCP 查询
+get_pricing_candidates
+经营指标 / 规则候选",fillcolor="#FFF5E8",color="#C28A42"];
+ p1[label="POST /hq/agent/recommendations
+Idempotency-Key + require_hq",fillcolor="#F4EDFA"];
+ p2[label="锁定 store_products SKU
+FOR UPDATE；核对 expected_price_version",fillcolor="#F4EDFA"];
+ p3[shape=diamond,label="价格规则 / 指标 / Agent 证据
+是否仍然有效？",fillcolor="#FFF5E8",color="#C28A42"];
+ p4[label="INSERT price_recommendations
+保存 metrics_snapshot / baseline version
+写 audit_logs；COMMIT → PENDING",fillcolor="#F4EDFA"];
+ p5[label="总部人工 POST /hq/agent/recommendations/{rec_id}/review
+锁定建议记录 FOR UPDATE",fillcolor="#F4EDFA"];
+ p6[shape=diamond,label="审批决定？
+且当前版本、价格规则仍匹配？",fillcolor="#FFF5E8",color="#C28A42"];
+ p7[label="更新 store_products.price_cents
+price_version + 1
+INSERT store_price_changes
+建议状态 APPROVED；审计；COMMIT",fillcolor="#E8F5F1",color="#4F967E"];
+ p8[label="拒绝：状态 REJECTED
+写审计并 COMMIT",fillcolor="#F1F5F9"];
+ p9[label="依据变化：状态 STALE
+写审计并 COMMIT
+返回版本 / 规则冲突",fillcolor="#FCECEC",color="#C05A55"];
+ p0->p1->p2->p3;
+ p3->p4[label="有效"];
+ p3->p9[label="失效"];
+ p4->p5->p6;
+ p6->p7[label="批准且复核通过"];
+ p6->p8[label="拒绝"];
+ p6->p9[label="批准但版本 / 规则变化"];
+}
+subgraph cluster_restock { label="B. 补货确认"; color="#4F967E"; style="rounded";
+ r0[label="MCP 查询
+get_replenishment
+近期消耗 / 当前库存 / 建议量",fillcolor="#FFF5E8",color="#C28A42"];
+ r1[label="总部确认 POST /hq/agent/replenishments
+Idempotency-Key + require_hq",fillcolor="#E8F5F1"];
+ r2[label="校验日期截至昨天完整业务日
+可选校验 agent_tool_calls 证据",fillcolor="#E8F5F1"];
+ r3[label="SELECT inventory FOR UPDATE
+重算指标并比较 expected_stock / qty",fillcolor="#E8F5F1"];
+ r4[shape=diamond,label="库存和补货规则仍匹配？",fillcolor="#FFF5E8",color="#C28A42"];
+ r5[label="UPDATE inventory + INSERT inventory_ledger
+reason=RESTOCK；写 audit_logs
+幂等标记 COMPLETED；COMMIT",fillcolor="#E8F5F1",color="#4F967E"];
+ r6[label="返回 STOCK_RULE_CHANGED
+事务回滚，重新查询",fillcolor="#FCECEC",color="#C05A55"];
+ r0->r1->r2->r3->r4;
+ r4->r5[label="是"];
+ r4->r6[label="否"];
+}
+}

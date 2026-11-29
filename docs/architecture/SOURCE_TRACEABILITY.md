@@ -1,0 +1,24 @@
+# 第12.4阶段源码追溯表
+
+源码基准：`main`，提交 `d397eff926c07a74b403d84940262c9dd218981f`。
+
+| 图纸 | 实现文件 | 关键实现 |
+|---|---|---|
+| 01 系统总体架构 | [`backend/app/main.py`](https://github.com/2802571705/retail-ops-platform/blob/d397eff926c07a74b403d84940262c9dd218981f/backend/app/main.py) | FastAPI 实例与 12 个业务 router 注册；[`database.py`](https://github.com/2802571705/retail-ops-platform/blob/d397eff926c07a74b403d84940262c9dd218981f/backend/app/core/database.py) 数据库引擎；[`security.py`](https://github.com/2802571705/retail-ops-platform/blob/d397eff926c07a74b403d84940262c9dd218981f/backend/app/core/security.py) JWT 与角色身份 |
+| 02 功能模块 | [`auth.py`](https://github.com/2802571705/retail-ops-platform/blob/d397eff926c07a74b403d84940262c9dd218981f/backend/app/api/auth.py)、[`catalog.py`](https://github.com/2802571705/retail-ops-platform/blob/d397eff926c07a74b403d84940262c9dd218981f/backend/app/api/catalog.py)、[`admin_catalog.py`](https://github.com/2802571705/retail-ops-platform/blob/d397eff926c07a74b403d84940262c9dd218981f/backend/app/api/admin_catalog.py)、[`admin_membership.py`](https://github.com/2802571705/retail-ops-platform/blob/d397eff926c07a74b403d84940262c9dd218981f/backend/app/api/admin_membership.py)、[`hq_admin.py`](https://github.com/2802571705/retail-ops-platform/blob/d397eff926c07a74b403d84940262c9dd218981f/backend/app/api/hq_admin.py)、[`hq_analytics.py`](https://github.com/2802571705/retail-ops-platform/blob/d397eff926c07a74b403d84940262c9dd218981f/backend/app/api/hq_analytics.py)、[`sales_detail.py`](https://github.com/2802571705/retail-ops-platform/blob/d397eff926c07a74b403d84940262c9dd218981f/backend/app/api/sales_detail.py) | 各角色 API router 与实际 endpoint |
+| 03 Docker 部署 | [`docker-compose.yml`](https://github.com/2802571705/retail-ops-platform/blob/d397eff926c07a74b403d84940262c9dd218981f/docker-compose.yml)、[`compose.deploy.yml`](https://github.com/2802571705/retail-ops-platform/blob/d397eff926c07a74b403d84940262c9dd218981f/compose.deploy.yml)、[`backend/Dockerfile`](https://github.com/2802571705/retail-ops-platform/blob/d397eff926c07a74b403d84940262c9dd218981f/backend/Dockerfile)、[`frontend/Dockerfile`](https://github.com/2802571705/retail-ops-platform/blob/d397eff926c07a74b403d84940262c9dd218981f/frontend/Dockerfile)、[`frontend/nginx.conf`](https://github.com/2802571705/retail-ops-platform/blob/d397eff926c07a74b403d84940262c9dd218981f/frontend/nginx.conf) | 服务构建、command、depends_on、端口映射、volume、Nginx rewrite/proxy |
+| 04 订单创建与支付 | [`orders.py`](https://github.com/2802571705/retail-ops-platform/blob/d397eff926c07a74b403d84940262c9dd218981f/backend/app/api/orders.py) | `claim_key`、`create_business_order`、`create_order`、`pay_order`、`cancel_order` |
+| 05 并发库存扣减 | [`orders.py`](https://github.com/2802571705/retail-ops-platform/blob/d397eff926c07a74b403d84940262c9dd218981f/backend/app/api/orders.py) | 支付时聚合 `order_item_components`；按 SKU 排序；条件 `UPDATE inventory ... available_qty >= qty`；检查 `rowcount`；写 `inventory_ledger` |
+| 06 幂等与回滚 | [`orders.py`](https://github.com/2802571705/retail-ops-platform/blob/d397eff926c07a74b403d84940262c9dd218981f/backend/app/api/orders.py) | `claim_key` 的 SHA-256 payload hash、`ON CONFLICT DO NOTHING`、resource_id/status、异常 `rollback()` |
+| 07 LangGraph | [`agent_graph.py`](https://github.com/2802571705/retail-ops-platform/blob/d397eff926c07a74b403d84940262c9dd218981f/backend/app/api/agent_graph.py)、[`agent.py`](https://github.com/2802571705/retail-ops-platform/blob/d397eff926c07a74b403d84940262c9dd218981f/backend/app/api/agent.py) | `StateGraph`、model/tools 节点、条件路由、轮次和工具预算、Agent 运行与工具调用持久化 |
+| 08 MCP 调用 | [`mcp_client.py`](https://github.com/2802571705/retail-ops-platform/blob/d397eff926c07a74b403d84940262c9dd218981f/backend/app/api/mcp_client.py)、[`mcp_server.py`](https://github.com/2802571705/retail-ops-platform/blob/d397eff926c07a74b403d84940262c9dd218981f/backend/app/api/mcp_server.py)、[`agent.py`](https://github.com/2802571705/retail-ops-platform/blob/d397eff926c07a74b403d84940262c9dd218981f/backend/app/api/agent.py) | MCP initialize/list_tools/call_tool、九工具白名单（见 MCP_TOOL_CATALOG.md）、Bearer JWT、只读查询事务、独立审计事务 |
+| 09 调价与补货 | [`agent.py`](https://github.com/2802571705/retail-ops-platform/blob/d397eff926c07a74b403d84940262c9dd218981f/backend/app/api/agent.py)、[`agent_metrics.py`](https://github.com/2802571705/retail-ops-platform/blob/d397eff926c07a74b403d84940262c9dd218981f/backend/app/api/agent_metrics.py)、[`admin_catalog.py`](https://github.com/2802571705/retail-ops-platform/blob/d397eff926c07a74b403d84940262c9dd218981f/backend/app/api/admin_catalog.py) | proposal、review、version/rule recheck、price history、replenishment inventory lock、ledger、audit |
+
+## 图纸与源码的边界说明
+
+- 图中未将模型直接连接数据库；模型只通过 Host 暴露的工具 schema 发起工具请求。
+- MCP Server 的查询事务执行 `SET TRANSACTION READ ONLY`，随后 rollback；`audit_logs` 在独立事务中写入并提交。
+- 订单创建不会预扣库存；支付才扣库存。
+- 补货与调价均不是 MCP 工具写操作；它们是独立的总部业务 API。
+- `migrate` 是 Compose 一次性服务，backend 与 mcp 在迁移成功后启动。
+- 运行时具体 IP、实际数据库状态、学校 API 可用性不由静态源码图推断。

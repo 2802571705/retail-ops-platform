@@ -1,0 +1,25 @@
+sequenceDiagram
+  participant HQ as 总部管理员浏览器
+  participant HOST as FastAPI Agent Host
+  participant LLM as 学校大模型 API
+  participant MCP as MCP Server
+  participant DB as PostgreSQL 18
+  HQ->>HOST: POST /hq/agent/runs + JWT
+  HOST->>DB: current_user / require_hq；创建 agent_runs RUNNING
+  HOST->>MCP: Streamable HTTP initialize（Bearer JWT）
+  HOST->>MCP: list_tools()
+  MCP-->>HOST: 注册的工具清单
+  HOST->>HOST: 与 TOOLS 白名单核对九个工具
+  HOST->>LLM: Chat Completions：messages + tool schemas（空参数）
+  LLM-->>HOST: tool_call(name, arguments={})
+  HOST->>HOST: 校验工具名与 arguments 必须为空对象
+  HOST->>MCP: call_tool(name, date_from, date_to, store_id)
+  MCP->>DB: current_user + require_hq；SET TRANSACTION READ ONLY
+  MCP->>DB: dispatch_tool：只读经营查询
+  MCP->>DB: ROLLBACK 只读查询事务
+  MCP->>DB: 独立事务写 audit_logs（MCP_TOOL_READ）并 COMMIT
+  MCP-->>HOST: 结构化结果 + scope + mcp_request_id
+  HOST->>HOST: 校验 scope / request_id；记录 agent_tool_calls
+  HOST->>LLM: 工具结果追加到 messages，继续推理或总结
+  HOST->>DB: 更新 agent_runs SUCCEEDED / FAILED
+  HOST-->>HQ: 返回经营分析回答

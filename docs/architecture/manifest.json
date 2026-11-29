@@ -1,0 +1,83 @@
+{
+  "repository": "2802571705/retail-ops-platform",
+  "branch": "main",
+  "commit": "d397eff926c07a74b403d84940262c9dd218981f",
+  "generated_files": [
+    {
+      "name": "01_system_overview",
+      "svg": "01_system_overview.svg",
+      "dot": "01_system_overview.dot",
+      "mmd": "01_system_overview.mmd",
+      "png": "01_system_overview.png"
+    },
+    {
+      "name": "02_functional_modules",
+      "svg": "02_functional_modules.svg",
+      "dot": "02_functional_modules.dot",
+      "mmd": "02_functional_modules.mmd",
+      "png": "02_functional_modules.png"
+    },
+    {
+      "name": "03_docker_deployment",
+      "svg": "03_docker_deployment.svg",
+      "dot": "03_docker_deployment.dot",
+      "mmd": "03_docker_deployment.mmd",
+      "png": "03_docker_deployment.png"
+    },
+    {
+      "name": "04_order_create_payment_sequence",
+      "svg": "04_order_create_payment_sequence.svg",
+      "dot": "04_order_create_payment_sequence.dot",
+      "mmd": "04_order_create_payment_sequence.mmd",
+      "png": "04_order_create_payment_sequence.png"
+    },
+    {
+      "name": "05_inventory_concurrency",
+      "svg": "05_inventory_concurrency.svg",
+      "dot": "05_inventory_concurrency.dot",
+      "mmd": "05_inventory_concurrency.mmd",
+      "png": "05_inventory_concurrency.png"
+    },
+    {
+      "name": "06_idempotency_rollback",
+      "svg": "06_idempotency_rollback.svg",
+      "dot": "06_idempotency_rollback.dot",
+      "mmd": "06_idempotency_rollback.mmd",
+      "png": "06_idempotency_rollback.png"
+    },
+    {
+      "name": "07_langgraph_execution",
+      "svg": "07_langgraph_execution.svg",
+      "dot": "07_langgraph_execution.dot",
+      "mmd": "07_langgraph_execution.mmd",
+      "png": "07_langgraph_execution.png"
+    },
+    {
+      "name": "08_mcp_call_sequence",
+      "svg": "08_mcp_call_sequence.svg",
+      "dot": "08_mcp_call_sequence.dot",
+      "mmd": "08_mcp_call_sequence.mmd",
+      "png": "08_mcp_call_sequence.png"
+    },
+    {
+      "name": "09_pricing_replenishment_workflow",
+      "svg": "09_pricing_replenishment_workflow.svg",
+      "dot": "09_pricing_replenishment_workflow.dot",
+      "mmd": "09_pricing_replenishment_workflow.mmd",
+      "png": "09_pricing_replenishment_workflow.png"
+    }
+  ],
+  "diagrams": 9,
+  "formats": [
+    "svg",
+    "dot",
+    "mmd",
+    "png"
+  ],
+  "business_source_modified": false,
+  "database_modified": false,
+  "github_modified": false,
+  "sequence_svg_renderer": "Native SVG with editable Mermaid sequence source",
+  "tool_catalog": "MCP_TOOL_CATALOG.md",
+  "contact_sheet": "00_contact_sheet.png"
+}

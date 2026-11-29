@@ -1,0 +1,26 @@
+flowchart TB
+  subgraph T1[事务 T1：订单 A]
+    A1[汇总订单 SKU 消耗量]
+    A2[条件 UPDATE：available_qty >= qty]
+    A3[获得库存行锁并扣减]
+    A4[写 SALE 库存流水]
+    A5[COMMIT]
+    A1 --> A2 --> A3 --> A4 --> A5
+  end
+  subgraph T2[事务 T2：订单 B，同时竞争同一 SKU]
+    B1[汇总订单 SKU 消耗量]
+    B2[执行同一行条件 UPDATE]
+    B3[等待 T1 的行锁]
+    B4[T1 提交后重新检查 WHERE]
+    B5{rowcount = 1?}
+    B6[写流水并 COMMIT]
+    B7[OUT_OF_STOCK 并 ROLLBACK]
+    B1 --> B2 --> B3 --> B4 --> B5
+    B5 -->|是| B6
+    B5 -->|否| B7
+  end
+  A2 --> DB[(inventory 单行)]
+  B2 --> DB
+  DB -->|T1 持锁 / 更新 / 提交| A5
+  DB -->|唤醒 T2 / 重检条件| B4
+  N[多 SKU 按 product_id 排序更新；任一 SKU 失败则整个支付事务回滚] -.-> B7

@@ -1,0 +1,16 @@
+flowchart TB
+  A[收到 actor_id / scope / key / payload] --> B[计算 SHA-256 payload]
+  B --> C[INSERT 幂等键 ON CONFLICT DO NOTHING]
+  C --> D{是否插入新键？}
+  D -->|是| E[执行业务写入：订单 / 支付 / 调价 / 补货]
+  D -->|否| F[读取旧幂等记录]
+  F --> G{payload_hash 一致？}
+  G -->|否| H[IDEMPOTENCY_CONFLICT]
+  G -->|是| I{COMPLETED 且 resource_id 存在？}
+  I -->|是| J[返回原业务对象：幂等重放]
+  I -->|否| K[返回状态冲突 / 请求未完成]
+  E --> L[写 resource_id 与 COMPLETED]
+  L --> M{业务是否异常？}
+  M -->|否| N[COMMIT：业务数据与幂等结果一起提交]
+  M -->|是| O[ROLLBACK：业务写入与本次新幂等键一起撤销]
+  P[IN_PROGRESS 不单独提交；失败事务不会留下半成品幂等记录] -.-> O
