@@ -1,0 +1,169 @@
+{
+  "source_commit": "904b42aaefbf1b02a4b8a089bd0625022f7bf397",
+  "source_sha256": {
+    "summary.json": "41e5797a91e1c3dd567f4533b1fec0c4b4e0f5731865b902a82fb095b64fd42c",
+    "summary(1).json": "789e49a437964ee59493bfc63834322b1cdec51c6307499e62b9f22c0b5a164a",
+    "uvicorn.log": "0ae7d2f8c9cc5baddbe5895ee868ebf65ef1282b1359cb354315cdb7ea71fe51",
+    "plan_before.json": "88f90322da97712f62c23bd4c19ae9b489f6aa6c82233ea701a6ff1d1d4825b3",
+    "plan_after.json": "27779431e7718f94c1e1679945aa2ced6af99d35d19cca172ca9a7da075da620"
+  },
+  "runs": {
+    "before": {
+      "completed": false,
+      "environment": {
+        "database": "retailops_accept_20261127_145937_c84a84",
+        "store_id": 1,
+        "product_id": 1,
+        "product_name": "茉莉奶绿",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+        "logical_cpus": 16,
+        "python": "3.13.6 (tags/v3.13.6:4e66535, Aug  6 2025, 14:36:00) [MSC v.1944 64 bit (AMD64)]",
+        "postgres": {
+          "version": "PostgreSQL 18.7 (Debian 18.7-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+          "isolation": "read committed",
+          "max_connections": "100"
+        },
+        "http_workers": 1,
+        "submitted_concurrency": 100,
+        "pool": "沿用现有 SQLAlchemy 默认连接池与 Uvicorn/AnyIO 线程限制"
+      },
+      "passed_cases": [
+        {
+          "case": "C01",
+          "passed": true,
+          "duration_seconds": 1.408,
+          "orders": 100,
+          "stock_before": 1,
+          "stock_after": 0
+        }
+      ],
+      "sample_count": 397,
+      "peak_connections": 15,
+      "peak_active": 11
+    },
+    "after": {
+      "completed": true,
+      "environment": {
+        "database": "retailops_accept_20261127_162154_637017",
+        "store_id": 1,
+        "product_id": 1,
+        "product_name": "茉莉奶绿",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+        "logical_cpus": 16,
+        "python": "3.13.6 (tags/v3.13.6:4e66535, Aug  6 2025, 14:36:00) [MSC v.1944 64 bit (AMD64)]",
+        "postgres": {
+          "version": "PostgreSQL 18.7 (Debian 18.7-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+          "isolation": "read committed",
+          "max_connections": "100"
+        },
+        "http_workers": 1,
+        "submitted_concurrency": 100,
+        "pool": "pool_size=5, max_overflow=10, pool_timeout=30, async_semaphore=12"
+      },
+      "passed_cases": [
+        {
+          "case": "C01",
+          "passed": true,
+          "duration_seconds": 1.277,
+          "orders": 100,
+          "stock_before": 1,
+          "stock_after": 0
+        },
+        {
+          "case": "C02",
+          "passed": true,
+          "duration_seconds": 1.457,
+          "orders": 100,
+          "stock_before": 50,
+          "stock_after": 0
+        },
+        {
+          "case": "C03",
+          "passed": true,
+          "orders": 1,
+          "stock_before": 1,
+          "stock_after_failed_commit": 1,
+          "stock_after_retry": 0
+        },
+        {
+          "case": "C04",
+          "passed": true,
+          "duration_seconds": 0.042,
+          "orders": 1,
+          "stock_before": 1,
+          "stock_after": 0
+        },
+        {
+          "case": "C05",
+          "passed": true,
+          "duration_seconds": 0.23,
+          "orders": 1,
+          "stock_before": 1,
+          "stock_after": 0
+        }
+      ],
+      "sample_count": 123,
+      "peak_connections": 13,
+      "peak_active": 9
+    }
+  },
+  "rollback": {
+    "full_snapshot_equal": true,
+    "before": {
+      "stock": 1,
+      "points": 15,
+      "coupon": "AVAILABLE",
+      "order": "PENDING_PAYMENT",
+      "paid_at_present": false,
+      "payments": 0,
+      "payment_cents": 0,
+      "stock_rows": 0,
+      "stock_delta": 0,
+      "point_rows": 0,
+      "point_delta": 0,
+      "redeemed_coupons": 0,
+      "payment_idempotency_records": 0
+    },
+    "after_failed_commit": {
+      "stock": 1,
+      "points": 15,
+      "coupon": "AVAILABLE",
+      "order": "PENDING_PAYMENT",
+      "paid_at_present": false,
+      "payments": 0,
+      "payment_cents": 0,
+      "stock_rows": 0,
+      "stock_delta": 0,
+      "point_rows": 0,
+      "point_delta": 0,
+      "redeemed_coupons": 0,
+      "payment_idempotency_records": 0
+    },
+    "after_retry": {
+      "stock": 0,
+      "points": 28,
+      "coupon": "REDEEMED",
+      "order": "PAID",
+      "paid_at_present": true,
+      "payments": 1,
+      "payment_cents": 1498,
+      "stock_rows": 1,
+      "stock_delta": -1,
+      "point_rows": 2,
+      "point_delta": 13,
+      "redeemed_coupons": 1,
+      "payment_idempotency_records": 1
+    }
+  },
+  "points_balance_mismatch_count": 0,
+  "timeout_tracebacks": 40,
+  "auth_current_user_tracebacks": 40,
+  "performance_period": {
+    "date_from": "2026-10-29",
+    "date_to": "2026-11-27",
+    "order_rows": 203,
+    "note": "每个实际报表接口前后各10次顺序查询，缓存状态未控制。"
+  }
+}

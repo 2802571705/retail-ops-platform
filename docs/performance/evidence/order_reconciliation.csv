@@ -1,0 +1,7 @@
+﻿run,case,orders,paid,pending,cancelled,stock_before,stock_after,payments,payment_cents,stock_rows,stock_delta,point_rows,point_delta,redeemed_coupons,mismatched_orders
+before,C01,100,1,99,0,1,0,1,1500,1,-1,1,15,0,0
+before,C02,100,50,50,0,50,0,50,75000,50,-50,50,750,0,0
+after,C01,100,1,99,0,1,0,1,1500,1,-1,1,15,0,0
+after,C02,100,50,50,0,50,0,50,75000,50,-50,50,750,0,0
+after,C04,1,1,0,0,1,0,1,1500,1,-1,1,15,0,0
+after,C05,1,1,0,0,1,0,1,1500,1,-1,1,15,0,0
