@@ -29,8 +29,10 @@ if not url:
     user = quote(os.environ["POSTGRES_USER"], safe="")
     password = quote(os.environ["POSTGRES_PASSWORD"], safe="")
     database = quote(os.environ["POSTGRES_DB"], safe="")
+    # 本机运行默认连接宿主机；容器内由 Compose 注入数据库主机。
+    host = os.getenv("POSTGRES_HOST", "127.0.0.1")
     port = os.getenv("POSTGRES_PORT", "5432")
-    url = f"postgresql+psycopg://{user}:{password}@127.0.0.1:{port}/{database}"
+    url = f"postgresql+psycopg://{user}:{password}@{host}:{port}/{database}"
 
 engine = create_engine(
     url,

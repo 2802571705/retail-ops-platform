@@ -1,5 +1,8 @@
 """统一管理兼容 OpenAI Chat Completions 协议的大模型配置。"""
-
+"""
+把兼容 OpenAI Chat Completions 协议的大模型配置集中读取、校验，并封装成不可变的 LLMConfig 对象。
+调用方只需调用 load_llm_config()，就能拿到 api_url / api_key / model / timeout。
+"""
 from dataclasses import dataclass
 import os
 

@@ -13,8 +13,10 @@ if not url:
     user = quote(os.environ['POSTGRES_USER'], safe='')
     password = quote(os.environ['POSTGRES_PASSWORD'], safe='')
     name = quote(os.environ['POSTGRES_DB'], safe='')
+    # 迁移与业务服务使用相同的数据库地址规则。
+    host = os.getenv('POSTGRES_HOST', '127.0.0.1')
     port = os.getenv('POSTGRES_PORT', '5432')
-    url = f'postgresql+psycopg://{user}:{password}@127.0.0.1:{port}/{name}'
+    url = f'postgresql+psycopg://{user}:{password}@{host}:{port}/{name}'
 
 if context.is_offline_mode():
     context.configure(url=url, literal_binds=True, dialect_opts={'paramstyle': 'named'})

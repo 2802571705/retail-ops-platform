@@ -1,5 +1,9 @@
-"""Agent Host 的 MCP Client；固定本机服务地址，不将身份凭证传给模型。"""
+"""
+Agent Host 的 MCP Client；固定本机服务地址，不将身份凭证传给模型。
+整体形成“模型只选工具、Host 控参数、MCP 查数据、结果再验一遍”的闭环
+"""
 import json
+import os
 from contextlib import asynccontextmanager
 from datetime import timedelta
 
@@ -7,7 +11,8 @@ import httpx
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 
-MCP_URL = 'http://127.0.0.1:8003/mcp'
+# 本机开发保持原地址；部署时由 Compose 注入内部服务地址。
+MCP_URL = os.getenv('MCP_URL', 'http://127.0.0.1:8003/mcp')
 
 
 @asynccontextmanager

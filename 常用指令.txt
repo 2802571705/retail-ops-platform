@@ -1,3 +1,10 @@
+操作	命令
+启动	docker compose -f docker-compose.yml -f compose.deploy.yml up -d
+停止	docker compose -f docker-compose.yml -f compose.deploy.yml stop
+查看状态	docker compose -f docker-compose.yml -f compose.deploy.yml ps -a
+修改代码后重新构建	docker compose -f docker-compose.yml -f compose.deploy.yml up -d --build
+
+
 终端 1：FastAPI 后端
 如果后端已经运行，保持原终端即可，不要重复启动。
 
@@ -13,6 +20,10 @@ cd E:\retail-ops-platform\frontend
 npm.cmd run dev
 
 网址：http://127.0.0.1:5173/
+
+终端3：启动 MCP Server
+cd E:\retail-ops-platform\backend
+..\.venv\Scripts\python.exe -m app.api.mcp_server
 
 上传github：
 git add .

@@ -1,5 +1,6 @@
 """RetailOps 本机经营工具服务；不对模型开放任何业务写入。"""
 from asyncio import Semaphore
+import os
 from datetime import date
 from uuid import uuid4
 
@@ -7,6 +8,7 @@ from fastapi import HTTPException
 from fastapi.security import HTTPAuthorizationCredentials
 from mcp.server.fastmcp import Context, FastMCP
 from mcp.types import ToolAnnotations
+from mcp.server.transport_security import TransportSecuritySettings
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 from starlette.concurrency import run_in_threadpool
@@ -18,9 +20,14 @@ from app.api.hq_common import require_hq
 from app.core.database import engine
 from app.core.security import current_user
 
-# 仅监听本机；无状态 HTTP 请求，每次工具调用独立认证。
-mcp = FastMCP('RetailOps', host='127.0.0.1', port=8003,
-              stateless_http=True, json_response=True)
+# 本机默认仅监听回环地址；容器内监听内部网络，不发布宿主机端口。
+# 显式保留 DNS 重绑定防护，并允许 Compose 内的 MCP 服务名。
+mcp = FastMCP('RetailOps', host=os.getenv('MCP_HOST', '127.0.0.1'), port=8003,
+              stateless_http=True, json_response=True,
+              transport_security=TransportSecuritySettings(
+                  enable_dns_rebinding_protection=True,
+                  allowed_hosts=['127.0.0.1:*', 'localhost:*', '[::1]:*', 'mcp:8003'],
+                  allowed_origins=['http://127.0.0.1:*', 'http://localhost:*', 'http://[::1]:*']))
 query_slots = Semaphore(2)
 
 

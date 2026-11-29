@@ -1,0 +1,6 @@
+# 商品图片在 public 目录内，必须随前端源码进入构建。
+node_modules/
+dist/
+.env*
+.git/
+*.log

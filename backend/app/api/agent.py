@@ -1,4 +1,8 @@
-"""总部受控 Agent，分析、人工确认与审批事务相互独立。"""
+"""
+总部受控 Agent，分析、人工确认与审批事务相互独立。
+总部受控 Agent 的核心路由层，把“智能分析”和“人工确认/审批/补货”拆成互相独立的事务
+并发限流、LLM 调用、MCP 工具执行、调价建议与补货确认
+"""
 import json
 from asyncio import Semaphore
 import time

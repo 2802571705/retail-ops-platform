@@ -1,0 +1,80 @@
+# 与原 docker-compose.yml 合并使用，沿用原数据库服务及数据卷。
+x-db-env: &db-env
+  POSTGRES_HOST: db
+  POSTGRES_PORT: '5432'
+  POSTGRES_USER: ${POSTGRES_USER:?请保留原数据库用户名}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?请保留原数据库密码}
+  POSTGRES_DB: ${POSTGRES_DB:?请保留原数据库名称}
+  # 容器内从上面的参数拼接地址，不使用宿主机的 DATABASE_URL。
+  DATABASE_URL: ''
+
+x-backend-build: &backend-build
+  build:
+    context: ./backend
+    dockerfile: Dockerfile
+
+services:
+  db:
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  migrate:
+    <<: *backend-build
+    environment: *db-env
+    command: [python, -m, alembic, upgrade, head]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: 'no'
+
+  mcp:
+    <<: *backend-build
+    environment:
+      <<: *db-env
+      JWT_SECRET: ${JWT_SECRET:?请保留现有 JWT_SECRET}
+      MCP_HOST: '0.0.0.0'
+    command: [python, -m, app.api.mcp_server]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    # 不发布 8003 端口；仅容器网络可以访问。
+
+  backend:
+    <<: *backend-build
+    environment:
+      <<: *db-env
+      JWT_SECRET: ${JWT_SECRET:?请保留现有 JWT_SECRET}
+      MCP_URL: http://mcp:8003/mcp
+      LLM_API_URL: ${LLM_API_URL:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-60}
+      CSU_API_KEY: ${CSU_API_KEY:-}
+      CSU_MODEL: ${CSU_MODEL:-}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-}
+    command: [python, -m, uvicorn, app.main:app, --host, '0.0.0.0', --port, '8000', --workers, '1', --root-path, /api]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      mcp:
+        condition: service_started
+    restart: unless-stopped
+    # 不发布 8000 端口；浏览器统一通过 Nginx 访问。
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - '127.0.0.1:${WEB_PORT:-5173}:80'
+    depends_on:
+      backend:
+        condition: service_started
+    restart: unless-stopped

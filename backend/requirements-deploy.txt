@@ -1,0 +1,24 @@
+# 容器部署统一依赖清单，合并第02、03、06、11、11.5阶段的依赖。
+
+# 第02阶段
+SQLAlchemy>=2.0,<2.1
+alembic>=1.14,<2.0
+psycopg[binary]>=3.2,<4
+python-dotenv>=1.0,<2
+
+# 第03阶段
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+pydantic[email]>=2.8,<3
+pwdlib[argon2]>=0.2,<1
+PyJWT>=2.9,<3
+
+# 第06阶段
+tzdata>=2025.2
+
+# 第11优化版阶段
+langgraph>=1.0,<2
+httpx>=0.28,<1
+
+# 第11.5阶段
+mcp>=1.26,<2
