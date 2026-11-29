@@ -1,0 +1,27 @@
+erDiagram
+    stores ||..o{ employees : "store_id"
+    users o|..o| employees : "user_id"
+    users {
+        bigint id PK
+        varchar email UK
+        text password_hash
+        varchar display_name
+        varchar role
+        varchar status
+        timestamptz created_at
+    }
+    stores {
+        bigint id PK
+        varchar name
+        varchar city
+        varchar address
+        varchar status
+        timestamptz created_at
+    }
+    employees {
+        bigint id PK
+        bigint store_id FK
+        bigint user_id FK,UK "nullable"
+        varchar name
+        varchar status
+    }

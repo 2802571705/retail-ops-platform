@@ -1,0 +1,79 @@
+erDiagram
+    users ||..o| member_accounts : "user_id"
+    member_accounts ||..o{ points_ledger : "account_id"
+    orders o|..o{ points_ledger : "order_id"
+    users o|..o{ points_ledger : "operator_id"
+    stores o|..o{ coupon_templates : "store_id"
+    users ||..o{ user_coupons : "user_id"
+    coupon_templates ||..o{ user_coupons : "template_id"
+    orders o|..o| user_coupons : "redeemed_order_id"
+    member_accounts {
+        bigint id PK
+        bigint user_id FK,UK
+        bigint points_balance
+        timestamptz updated_at
+    }
+    points_ledger {
+        bigint id PK
+        bigint account_id FK
+        bigint order_id FK "nullable"
+        bigint delta_points
+        varchar reason
+        bigint balance_before
+        bigint balance_after
+        bigint operator_id FK "nullable"
+        timestamptz created_at
+    }
+    coupon_templates {
+        bigint id PK
+        varchar name
+        varchar scope
+        bigint store_id FK "nullable"
+        bigint min_spend_cents
+        bigint discount_cents
+        timestamptz starts_at
+        timestamptz ends_at
+        boolean active
+    }
+    user_coupons {
+        bigint id PK
+        bigint user_id FK
+        bigint template_id FK
+        varchar status
+        bigint redeemed_order_id FK,UK "nullable"
+        timestamptz issued_at
+        timestamptz redeemed_at "nullable"
+    }
+    orders {
+        bigint id PK
+        bigint user_id FK
+        bigint store_id FK
+        bigint employee_id FK "nullable"
+        varchar order_source
+        varchar status
+        bigint gross_cents
+        bigint coupon_discount_cents
+        bigint points_used
+        bigint points_discount_cents
+        bigint payable_cents
+        bigint user_coupon_id FK "nullable"
+        timestamptz created_at
+        timestamptz paid_at "nullable"
+    }
+    stores {
+        bigint id PK
+        varchar name
+        varchar city
+        varchar address
+        varchar status
+        timestamptz created_at
+    }
+    users {
+        bigint id PK
+        varchar email UK
+        text password_hash
+        varchar display_name
+        varchar role
+        varchar status
+        timestamptz created_at
+    }

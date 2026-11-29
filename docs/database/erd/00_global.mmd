@@ -1,0 +1,262 @@
+erDiagram
+    stores ||..o{ employees : "store_id"
+    users o|..o| employees : "user_id"
+    stores ||..o{ store_products : "store_id"
+    products ||..o{ store_products : "product_id"
+    stores ||..o{ bundles : "store_id"
+    bundles ||--o{ bundle_items : "bundle_id"
+    products ||--o{ bundle_items : "product_id"
+    store_products ||..o| inventory : "store_id,product_id"
+    stores o|..o{ coupon_templates : "store_id"
+    users ||..o| member_accounts : "user_id"
+    users ||..o{ orders : "user_id"
+    stores ||..o{ orders : "store_id"
+    employees o|..o{ orders : "employee_id"
+    user_coupons o|..o{ orders : "user_coupon_id"
+    orders ||..o{ order_items : "order_id"
+    products o|..o{ order_items : "product_id"
+    bundles o|..o{ order_items : "bundle_id"
+    order_items ||..o{ order_item_components : "order_item_id"
+    products ||..o{ order_item_components : "product_id"
+    orders ||..o| payments : "order_id"
+    users ||..o{ user_coupons : "user_id"
+    coupon_templates ||..o{ user_coupons : "template_id"
+    orders o|..o| user_coupons : "redeemed_order_id"
+    orders o|..o{ inventory_ledger : "order_id"
+    users o|..o{ inventory_ledger : "operator_id"
+    inventory ||..o{ inventory_ledger : "store_id,product_id"
+    member_accounts ||..o{ points_ledger : "account_id"
+    orders o|..o{ points_ledger : "order_id"
+    users o|..o{ points_ledger : "operator_id"
+    users ||..o{ idempotency_requests : "actor_id"
+    users o|..o{ audit_logs : "actor_id"
+    users ||..o{ agent_runs : "operator_id"
+    agent_runs ||..o{ agent_tool_calls : "run_id"
+    agent_runs o|..o{ price_recommendations : "agent_run_id"
+    users o|..o{ price_recommendations : "reviewed_by"
+    store_products ||..o{ price_recommendations : "store_id,product_id"
+    price_recommendations o|..o| store_price_changes : "recommendation_id"
+    users ||..o{ store_price_changes : "operator_id"
+    store_products ||..o{ store_price_changes : "store_id,product_id"
+    users {
+        bigint id PK
+        varchar email UK
+        text password_hash
+        varchar display_name
+        varchar role
+        varchar status
+        timestamptz created_at
+    }
+    stores {
+        bigint id PK
+        varchar name
+        varchar city
+        varchar address
+        varchar status
+        timestamptz created_at
+    }
+    employees {
+        bigint id PK
+        bigint store_id FK
+        bigint user_id FK,UK "nullable"
+        varchar name
+        varchar status
+    }
+    products {
+        bigint id PK
+        varchar sku UK
+        varchar name
+        varchar category
+        varchar unit
+        varchar status
+    }
+    store_products {
+        bigint id PK
+        bigint store_id FK
+        bigint product_id FK
+        bigint price_cents
+        bigint estimated_cost_cents "nullable"
+        bigint min_price_cents
+        bigint max_price_cents
+        bigint price_version
+        timestamptz last_price_changed_at "nullable"
+        boolean is_active
+    }
+    bundles {
+        bigint id PK
+        bigint store_id FK
+        varchar name
+        bigint price_cents
+        bigint price_version
+        boolean is_active
+    }
+    bundle_items {
+        bigint bundle_id PK,FK
+        bigint product_id PK,FK
+        integer quantity
+    }
+    inventory {
+        bigint id PK
+        bigint store_id FK
+        bigint product_id FK
+        integer available_qty
+        timestamptz updated_at
+    }
+    coupon_templates {
+        bigint id PK
+        varchar name
+        varchar scope
+        bigint store_id FK "nullable"
+        bigint min_spend_cents
+        bigint discount_cents
+        timestamptz starts_at
+        timestamptz ends_at
+        boolean active
+    }
+    member_accounts {
+        bigint id PK
+        bigint user_id FK,UK
+        bigint points_balance
+        timestamptz updated_at
+    }
+    orders {
+        bigint id PK
+        bigint user_id FK
+        bigint store_id FK
+        bigint employee_id FK "nullable"
+        varchar order_source
+        varchar status
+        bigint gross_cents
+        bigint coupon_discount_cents
+        bigint points_used
+        bigint points_discount_cents
+        bigint payable_cents
+        bigint user_coupon_id FK "nullable"
+        timestamptz created_at
+        timestamptz paid_at "nullable"
+    }
+    order_items {
+        bigint id PK
+        bigint order_id FK
+        varchar item_type
+        bigint product_id FK "nullable"
+        bigint bundle_id FK "nullable"
+        varchar item_name_snapshot
+        bigint price_version_snapshot
+        integer quantity
+        bigint unit_price_cents
+        bigint line_total_cents
+    }
+    order_item_components {
+        bigint id PK
+        bigint order_item_id FK
+        bigint product_id FK
+        integer quantity
+    }
+    payments {
+        bigint id PK
+        bigint order_id FK,UK
+        bigint amount_cents
+        varchar status
+        varchar request_key UK
+        timestamptz paid_at
+    }
+    user_coupons {
+        bigint id PK
+        bigint user_id FK
+        bigint template_id FK
+        varchar status
+        bigint redeemed_order_id FK,UK "nullable"
+        timestamptz issued_at
+        timestamptz redeemed_at "nullable"
+    }
+    inventory_ledger {
+        bigint id PK
+        bigint store_id FK
+        bigint product_id FK
+        integer delta_qty
+        varchar reason
+        bigint order_id FK "nullable"
+        bigint operator_id FK "nullable"
+        timestamptz created_at
+    }
+    points_ledger {
+        bigint id PK
+        bigint account_id FK
+        bigint order_id FK "nullable"
+        bigint delta_points
+        varchar reason
+        bigint balance_before
+        bigint balance_after
+        bigint operator_id FK "nullable"
+        timestamptz created_at
+    }
+    idempotency_requests {
+        bigint id PK
+        bigint actor_id FK
+        varchar scope
+        varchar request_key
+        varchar payload_hash
+        bigint resource_id "nullable"
+        varchar status
+        timestamptz created_at
+    }
+    audit_logs {
+        bigint id PK
+        bigint actor_id FK "nullable"
+        varchar action
+        varchar target_type
+        bigint target_id "nullable"
+        jsonb detail
+        timestamptz created_at
+    }
+    agent_runs {
+        bigint id PK
+        bigint operator_id FK
+        text question
+        varchar status
+        text answer "nullable"
+        varchar error_code "nullable"
+        timestamptz created_at
+        timestamptz finished_at "nullable"
+    }
+    agent_tool_calls {
+        bigint id PK
+        bigint run_id FK
+        varchar tool_name
+        jsonb args
+        jsonb result "nullable"
+        integer duration_ms "nullable"
+        varchar status
+        timestamptz created_at
+    }
+    price_recommendations {
+        bigint id PK
+        bigint store_id FK
+        bigint product_id FK
+        bigint agent_run_id FK "nullable"
+        varchar direction
+        bigint baseline_price_cents
+        bigint baseline_price_version
+        bigint suggested_price_cents
+        jsonb metrics_snapshot
+        text reason
+        varchar status
+        timestamptz created_at
+        bigint reviewed_by FK "nullable"
+        timestamptz reviewed_at "nullable"
+    }
+    store_price_changes {
+        bigint id PK
+        bigint store_id FK
+        bigint product_id FK
+        varchar source
+        bigint recommendation_id FK,UK "nullable"
+        bigint old_price_cents
+        bigint new_price_cents
+        bigint old_version
+        bigint new_version
+        bigint operator_id FK
+        text reason
+        timestamptz changed_at
+    }

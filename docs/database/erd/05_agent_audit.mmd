@@ -1,0 +1,90 @@
+erDiagram
+    users ||..o{ agent_runs : "operator_id"
+    agent_runs ||..o{ agent_tool_calls : "run_id"
+    agent_runs o|..o{ price_recommendations : "agent_run_id"
+    users o|..o{ price_recommendations : "reviewed_by"
+    store_products ||..o{ price_recommendations : "store_id,product_id"
+    price_recommendations o|..o| store_price_changes : "recommendation_id"
+    users ||..o{ store_price_changes : "operator_id"
+    store_products ||..o{ store_price_changes : "store_id,product_id"
+    users o|..o{ audit_logs : "actor_id"
+    agent_runs {
+        bigint id PK
+        bigint operator_id FK
+        text question
+        varchar status
+        text answer "nullable"
+        varchar error_code "nullable"
+        timestamptz created_at
+        timestamptz finished_at "nullable"
+    }
+    agent_tool_calls {
+        bigint id PK
+        bigint run_id FK
+        varchar tool_name
+        jsonb args
+        jsonb result "nullable"
+        integer duration_ms "nullable"
+        varchar status
+        timestamptz created_at
+    }
+    price_recommendations {
+        bigint id PK
+        bigint store_id FK
+        bigint product_id FK
+        bigint agent_run_id FK "nullable"
+        varchar direction
+        bigint baseline_price_cents
+        bigint baseline_price_version
+        bigint suggested_price_cents
+        jsonb metrics_snapshot
+        text reason
+        varchar status
+        timestamptz created_at
+        bigint reviewed_by FK "nullable"
+        timestamptz reviewed_at "nullable"
+    }
+    store_price_changes {
+        bigint id PK
+        bigint store_id FK
+        bigint product_id FK
+        varchar source
+        bigint recommendation_id FK,UK "nullable"
+        bigint old_price_cents
+        bigint new_price_cents
+        bigint old_version
+        bigint new_version
+        bigint operator_id FK
+        text reason
+        timestamptz changed_at
+    }
+    audit_logs {
+        bigint id PK
+        bigint actor_id FK "nullable"
+        varchar action
+        varchar target_type
+        bigint target_id "nullable"
+        jsonb detail
+        timestamptz created_at
+    }
+    store_products {
+        bigint id PK
+        bigint store_id FK
+        bigint product_id FK
+        bigint price_cents
+        bigint estimated_cost_cents "nullable"
+        bigint min_price_cents
+        bigint max_price_cents
+        bigint price_version
+        timestamptz last_price_changed_at "nullable"
+        boolean is_active
+    }
+    users {
+        bigint id PK
+        varchar email UK
+        text password_hash
+        varchar display_name
+        varchar role
+        varchar status
+        timestamptz created_at
+    }

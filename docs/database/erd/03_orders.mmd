@@ -1,0 +1,113 @@
+erDiagram
+    users ||..o{ orders : "user_id"
+    stores ||..o{ orders : "store_id"
+    employees o|..o{ orders : "employee_id"
+    user_coupons o|..o{ orders : "user_coupon_id"
+    orders ||..o{ order_items : "order_id"
+    products o|..o{ order_items : "product_id"
+    bundles o|..o{ order_items : "bundle_id"
+    order_items ||..o{ order_item_components : "order_item_id"
+    products ||..o{ order_item_components : "product_id"
+    orders ||..o| payments : "order_id"
+    users ||..o{ idempotency_requests : "actor_id"
+    orders {
+        bigint id PK
+        bigint user_id FK
+        bigint store_id FK
+        bigint employee_id FK "nullable"
+        varchar order_source
+        varchar status
+        bigint gross_cents
+        bigint coupon_discount_cents
+        bigint points_used
+        bigint points_discount_cents
+        bigint payable_cents
+        bigint user_coupon_id FK "nullable"
+        timestamptz created_at
+        timestamptz paid_at "nullable"
+    }
+    order_items {
+        bigint id PK
+        bigint order_id FK
+        varchar item_type
+        bigint product_id FK "nullable"
+        bigint bundle_id FK "nullable"
+        varchar item_name_snapshot
+        bigint price_version_snapshot
+        integer quantity
+        bigint unit_price_cents
+        bigint line_total_cents
+    }
+    order_item_components {
+        bigint id PK
+        bigint order_item_id FK
+        bigint product_id FK
+        integer quantity
+    }
+    payments {
+        bigint id PK
+        bigint order_id FK,UK
+        bigint amount_cents
+        varchar status
+        varchar request_key UK
+        timestamptz paid_at
+    }
+    idempotency_requests {
+        bigint id PK
+        bigint actor_id FK
+        varchar scope
+        varchar request_key
+        varchar payload_hash
+        bigint resource_id "nullable"
+        varchar status
+        timestamptz created_at
+    }
+    bundles {
+        bigint id PK
+        bigint store_id FK
+        varchar name
+        bigint price_cents
+        bigint price_version
+        boolean is_active
+    }
+    employees {
+        bigint id PK
+        bigint store_id FK
+        bigint user_id FK,UK "nullable"
+        varchar name
+        varchar status
+    }
+    products {
+        bigint id PK
+        varchar sku UK
+        varchar name
+        varchar category
+        varchar unit
+        varchar status
+    }
+    stores {
+        bigint id PK
+        varchar name
+        varchar city
+        varchar address
+        varchar status
+        timestamptz created_at
+    }
+    user_coupons {
+        bigint id PK
+        bigint user_id FK
+        bigint template_id FK
+        varchar status
+        bigint redeemed_order_id FK,UK "nullable"
+        timestamptz issued_at
+        timestamptz redeemed_at "nullable"
+    }
+    users {
+        bigint id PK
+        varchar email UK
+        text password_hash
+        varchar display_name
+        varchar role
+        varchar status
+        timestamptz created_at
+    }

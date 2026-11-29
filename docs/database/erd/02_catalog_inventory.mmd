@@ -1,0 +1,93 @@
+erDiagram
+    stores ||..o{ store_products : "store_id"
+    products ||..o{ store_products : "product_id"
+    stores ||..o{ bundles : "store_id"
+    bundles ||--o{ bundle_items : "bundle_id"
+    products ||--o{ bundle_items : "product_id"
+    store_products ||..o| inventory : "store_id,product_id"
+    orders o|..o{ inventory_ledger : "order_id"
+    users o|..o{ inventory_ledger : "operator_id"
+    inventory ||..o{ inventory_ledger : "store_id,product_id"
+    products {
+        bigint id PK
+        varchar sku UK
+        varchar name
+        varchar category
+        varchar unit
+        varchar status
+    }
+    store_products {
+        bigint id PK
+        bigint store_id FK
+        bigint product_id FK
+        bigint price_cents
+        bigint estimated_cost_cents "nullable"
+        bigint min_price_cents
+        bigint max_price_cents
+        bigint price_version
+        timestamptz last_price_changed_at "nullable"
+        boolean is_active
+    }
+    bundles {
+        bigint id PK
+        bigint store_id FK
+        varchar name
+        bigint price_cents
+        bigint price_version
+        boolean is_active
+    }
+    bundle_items {
+        bigint bundle_id PK,FK
+        bigint product_id PK,FK
+        integer quantity
+    }
+    inventory {
+        bigint id PK
+        bigint store_id FK
+        bigint product_id FK
+        integer available_qty
+        timestamptz updated_at
+    }
+    inventory_ledger {
+        bigint id PK
+        bigint store_id FK
+        bigint product_id FK
+        integer delta_qty
+        varchar reason
+        bigint order_id FK "nullable"
+        bigint operator_id FK "nullable"
+        timestamptz created_at
+    }
+    orders {
+        bigint id PK
+        bigint user_id FK
+        bigint store_id FK
+        bigint employee_id FK "nullable"
+        varchar order_source
+        varchar status
+        bigint gross_cents
+        bigint coupon_discount_cents
+        bigint points_used
+        bigint points_discount_cents
+        bigint payable_cents
+        bigint user_coupon_id FK "nullable"
+        timestamptz created_at
+        timestamptz paid_at "nullable"
+    }
+    stores {
+        bigint id PK
+        varchar name
+        varchar city
+        varchar address
+        varchar status
+        timestamptz created_at
+    }
+    users {
+        bigint id PK
+        varchar email UK
+        text password_hash
+        varchar display_name
+        varchar role
+        varchar status
+        timestamptz created_at
+    }

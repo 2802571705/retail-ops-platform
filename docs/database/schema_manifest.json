@@ -1,0 +1,2182 @@
+{
+  "source": {
+    "commit": "e2f12a520b7dbd55bd43de346f976fc3e913d317",
+    "blob": "9ba73da1a31c00afd4641f463e5ee6f76c96d730",
+    "revision": "20261115_0001",
+    "url": "https://github.com/2802571705/retail-ops-platform/blob/e2f12a520b7dbd55bd43de346f976fc3e913d317/backend/alembic/versions/20261115_0001_initial_schema.py"
+  },
+  "tables": {
+    "users": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": true
+        },
+        {
+          "name": "email",
+          "type": "varchar(255)",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "password_hash",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "display_name",
+          "type": "varchar(80)",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "role",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "status",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": "'ACTIVE'",
+          "identity": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "now()",
+          "identity": false
+        }
+      ],
+      "pk": [
+        "id"
+      ],
+      "unique": [
+        [
+          "email"
+        ]
+      ],
+      "checks": [
+        "role IN ('CONSUMER', 'STORE_ADMIN', 'HQ_ADMIN')",
+        "status IN ('ACTIVE', 'DISABLED')"
+      ],
+      "fk": []
+    },
+    "stores": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": true
+        },
+        {
+          "name": "name",
+          "type": "varchar(120)",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "city",
+          "type": "varchar(80)",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "address",
+          "type": "varchar(255)",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "status",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": "'OPEN'",
+          "identity": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "now()",
+          "identity": false
+        }
+      ],
+      "pk": [
+        "id"
+      ],
+      "unique": [],
+      "checks": [
+        "status IN ('OPEN', 'CLOSED')"
+      ],
+      "fk": []
+    },
+    "employees": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": true
+        },
+        {
+          "name": "store_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "user_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "name",
+          "type": "varchar(80)",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "status",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": "'ACTIVE'",
+          "identity": false
+        }
+      ],
+      "pk": [
+        "id"
+      ],
+      "unique": [
+        [
+          "user_id"
+        ]
+      ],
+      "checks": [
+        "status IN ('ACTIVE', 'INACTIVE')"
+      ],
+      "fk": [
+        {
+          "columns": [
+            "store_id"
+          ],
+          "table": "stores",
+          "ref_columns": [
+            "id"
+          ],
+          "name": null,
+          "parent_cardinality": "1",
+          "child_cardinality": "0..N"
+        },
+        {
+          "columns": [
+            "user_id"
+          ],
+          "table": "users",
+          "ref_columns": [
+            "id"
+          ],
+          "name": null,
+          "parent_cardinality": "0..1",
+          "child_cardinality": "0..1"
+        }
+      ]
+    },
+    "products": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": true
+        },
+        {
+          "name": "sku",
+          "type": "varchar(64)",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "name",
+          "type": "varchar(120)",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "category",
+          "type": "varchar(80)",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "unit",
+          "type": "varchar(30)",
+          "nullable": false,
+          "default": "'杯'",
+          "identity": false
+        },
+        {
+          "name": "status",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": "'ACTIVE'",
+          "identity": false
+        }
+      ],
+      "pk": [
+        "id"
+      ],
+      "unique": [
+        [
+          "sku"
+        ]
+      ],
+      "checks": [
+        "status IN ('ACTIVE', 'INACTIVE')"
+      ],
+      "fk": []
+    },
+    "store_products": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": true
+        },
+        {
+          "name": "store_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "product_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "price_cents",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "estimated_cost_cents",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "min_price_cents",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "max_price_cents",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "price_version",
+          "type": "bigint",
+          "nullable": false,
+          "default": "1",
+          "identity": false
+        },
+        {
+          "name": "last_price_changed_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "is_active",
+          "type": "boolean",
+          "nullable": false,
+          "default": "true",
+          "identity": false
+        }
+      ],
+      "pk": [
+        "id"
+      ],
+      "unique": [
+        [
+          "store_id",
+          "product_id"
+        ]
+      ],
+      "checks": [
+        "price_cents >= 0",
+        "estimated_cost_cents >= 0",
+        "min_price_cents >= 0",
+        "max_price_cents >= 0",
+        "price_version > 0",
+        "min_price_cents <= price_cents AND price_cents <= max_price_cents",
+        "estimated_cost_cents IS NULL OR estimated_cost_cents <= max_price_cents"
+      ],
+      "fk": [
+        {
+          "columns": [
+            "store_id"
+          ],
+          "table": "stores",
+          "ref_columns": [
+            "id"
+          ],
+          "name": null,
+          "parent_cardinality": "1",
+          "child_cardinality": "0..N"
+        },
+        {
+          "columns": [
+            "product_id"
+          ],
+          "table": "products",
+          "ref_columns": [
+            "id"
+          ],
+          "name": null,
+          "parent_cardinality": "1",
+          "child_cardinality": "0..N"
+        }
+      ]
+    },
+    "bundles": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": true
+        },
+        {
+          "name": "store_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "name",
+          "type": "varchar(120)",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "price_cents",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "price_version",
+          "type": "bigint",
+          "nullable": false,
+          "default": "1",
+          "identity": false
+        },
+        {
+          "name": "is_active",
+          "type": "boolean",
+          "nullable": false,
+          "default": "true",
+          "identity": false
+        }
+      ],
+      "pk": [
+        "id"
+      ],
+      "unique": [],
+      "checks": [
+        "price_cents >= 0",
+        "price_version > 0"
+      ],
+      "fk": [
+        {
+          "columns": [
+            "store_id"
+          ],
+          "table": "stores",
+          "ref_columns": [
+            "id"
+          ],
+          "name": null,
+          "parent_cardinality": "1",
+          "child_cardinality": "0..N"
+        }
+      ]
+    },
+    "bundle_items": {
+      "columns": [
+        {
+          "name": "bundle_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "product_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "quantity",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "bundle_id",
+        "product_id"
+      ],
+      "unique": [],
+      "checks": [
+        "quantity > 0"
+      ],
+      "fk": [
+        {
+          "columns": [
+            "bundle_id"
+          ],
+          "table": "bundles",
+          "ref_columns": [
+            "id"
+          ],
+          "name": null,
+          "parent_cardinality": "1",
+          "child_cardinality": "0..N"
+        },
+        {
+          "columns": [
+            "product_id"
+          ],
+          "table": "products",
+          "ref_columns": [
+            "id"
+          ],
+          "name": null,
+          "parent_cardinality": "1",
+          "child_cardinality": "0..N"
+        }
+      ]
+    },
+    "inventory": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": true
+        },
+        {
+          "name": "store_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "product_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "available_qty",
+          "type": "integer",
+          "nullable": false,
+          "default": "0",
+          "identity": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "now()",
+          "identity": false
+        }
+      ],
+      "pk": [
+        "id"
+      ],
+      "unique": [
+        [
+          "store_id",
+          "product_id"
+        ]
+      ],
+      "checks": [
+        "available_qty >= 0"
+      ],
+      "fk": [
+        {
+          "columns": [
+            "store_id",
+            "product_id"
+          ],
+          "table": "store_products",
+          "ref_columns": [
+            "store_id",
+            "product_id"
+          ],
+          "name": null,
+          "parent_cardinality": "1",
+          "child_cardinality": "0..1"
+        }
+      ]
+    },
+    "coupon_templates": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": true
+        },
+        {
+          "name": "name",
+          "type": "varchar(120)",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "scope",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "store_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "min_spend_cents",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "discount_cents",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "starts_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "ends_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "nullable": false,
+          "default": "true",
+          "identity": false
+        }
+      ],
+      "pk": [
+        "id"
+      ],
+      "unique": [],
+      "checks": [
+        "scope IN ('GLOBAL', 'STORE')",
+        "min_spend_cents >= 0",
+        "discount_cents > 0",
+        "starts_at < ends_at",
+        "(scope = 'GLOBAL' AND store_id IS NULL) OR (scope = 'STORE' AND store_id IS NOT NULL)"
+      ],
+      "fk": [
+        {
+          "columns": [
+            "store_id"
+          ],
+          "table": "stores",
+          "ref_columns": [
+            "id"
+          ],
+          "name": null,
+          "parent_cardinality": "0..1",
+          "child_cardinality": "0..N"
+        }
+      ]
+    },
+    "member_accounts": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": true
+        },
+        {
+          "name": "user_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "points_balance",
+          "type": "bigint",
+          "nullable": false,
+          "default": "0",
+          "identity": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "now()",
+          "identity": false
+        }
+      ],
+      "pk": [
+        "id"
+      ],
+      "unique": [
+        [
+          "user_id"
+        ]
+      ],
+      "checks": [
+        "points_balance >= 0"
+      ],
+      "fk": [
+        {
+          "columns": [
+            "user_id"
+          ],
+          "table": "users",
+          "ref_columns": [
+            "id"
+          ],
+          "name": null,
+          "parent_cardinality": "1",
+          "child_cardinality": "0..1"
+        }
+      ]
+    },
+    "orders": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": true
+        },
+        {
+          "name": "user_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "store_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "employee_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "order_source",
+          "type": "varchar(16)",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "status",
+          "type": "varchar(24)",
+          "nullable": false,
+          "default": "'PENDING_PAYMENT'",
+          "identity": false
+        },
+        {
+          "name": "gross_cents",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "coupon_discount_cents",
+          "type": "bigint",
+          "nullable": false,
+          "default": "0",
+          "identity": false
+        },
+        {
+          "name": "points_used",
+          "type": "bigint",
+          "nullable": false,
+          "default": "0",
+          "identity": false
+        },
+        {
+          "name": "points_discount_cents",
+          "type": "bigint",
+          "nullable": false,
+          "default": "0",
+          "identity": false
+        },
+        {
+          "name": "payable_cents",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "user_coupon_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "now()",
+          "identity": false
+        },
+        {
+          "name": "paid_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "default": null,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "id"
+      ],
+      "unique": [],
+      "checks": [
+        "order_source IN ('ONLINE', 'COUNTER')",
+        "status IN ('PENDING_PAYMENT', 'PAID', 'COMPLETED', 'CANCELLED')",
+        "gross_cents >= 0",
+        "coupon_discount_cents >= 0",
+        "points_used >= 0",
+        "points_discount_cents >= 0",
+        "payable_cents >= 0",
+        "gross_cents = coupon_discount_cents + points_discount_cents + payable_cents",
+        "points_discount_cents = points_used",
+        "(order_source = 'ONLINE' AND employee_id IS NULL) OR (order_source = 'COUNTER' AND employee_id IS NOT NULL)",
+        "status NOT IN ('PAID', 'COMPLETED') OR paid_at IS NOT NULL"
+      ],
+      "fk": [
+        {
+          "columns": [
+            "user_id"
+          ],
+          "table": "users",
+          "ref_columns": [
+            "id"
+          ],
+          "name": null,
+          "parent_cardinality": "1",
+          "child_cardinality": "0..N"
+        },
+        {
+          "columns": [
+            "store_id"
+          ],
+          "table": "stores",
+          "ref_columns": [
+            "id"
+          ],
+          "name": null,
+          "parent_cardinality": "1",
+          "child_cardinality": "0..N"
+        },
+        {
+          "columns": [
+            "employee_id"
+          ],
+          "table": "employees",
+          "ref_columns": [
+            "id"
+          ],
+          "name": null,
+          "parent_cardinality": "0..1",
+          "child_cardinality": "0..N"
+        },
+        {
+          "columns": [
+            "user_coupon_id"
+          ],
+          "table": "user_coupons",
+          "ref_columns": [
+            "id"
+          ],
+          "name": "fk_orders_user_coupon",
+          "parent_cardinality": "0..1",
+          "child_cardinality": "0..N"
+        }
+      ]
+    },
+    "order_items": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": true
+        },
+        {
+          "name": "order_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "item_type",
+          "type": "varchar(16)",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "product_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "bundle_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "item_name_snapshot",
+          "type": "varchar(120)",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "price_version_snapshot",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "quantity",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "unit_price_cents",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "line_total_cents",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "id"
+      ],
+      "unique": [],
+      "checks": [
+        "item_type IN ('PRODUCT', 'BUNDLE')",
+        "price_version_snapshot > 0",
+        "quantity > 0",
+        "unit_price_cents >= 0",
+        "line_total_cents >= 0",
+        "line_total_cents = quantity * unit_price_cents",
+        "(item_type = 'PRODUCT' AND product_id IS NOT NULL AND bundle_id IS NULL) OR (item_type = 'BUNDLE' AND bundle_id IS NOT NULL AND product_id IS NULL)"
+      ],
+      "fk": [
+        {
+          "columns": [
+            "order_id"
+          ],
+          "table": "orders",
+          "ref_columns": [
+            "id"
+          ],
+          "name": null,
+          "parent_cardinality": "1",
+          "child_cardinality": "0..N"
+        },
+        {
+          "columns": [
+            "product_id"
+          ],
+          "table": "products",
+          "ref_columns": [
+            "id"
+          ],
+          "name": null,
+          "parent_cardinality": "0..1",
+          "child_cardinality": "0..N"
+        },
+        {
+          "columns": [
+            "bundle_id"
+          ],
+          "table": "bundles",
+          "ref_columns": [
+            "id"
+          ],
+          "name": null,
+          "parent_cardinality": "0..1",
+          "child_cardinality": "0..N"
+        }
+      ]
+    },
+    "order_item_components": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": true
+        },
+        {
+          "name": "order_item_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "product_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "quantity",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "id"
+      ],
+      "unique": [
+        [
+          "order_item_id",
+          "product_id"
+        ]
+      ],
+      "checks": [
+        "quantity > 0"
+      ],
+      "fk": [
+        {
+          "columns": [
+            "order_item_id"
+          ],
+          "table": "order_items",
+          "ref_columns": [
+            "id"
+          ],
+          "name": null,
+          "parent_cardinality": "1",
+          "child_cardinality": "0..N"
+        },
+        {
+          "columns": [
+            "product_id"
+          ],
+          "table": "products",
+          "ref_columns": [
+            "id"
+          ],
+          "name": null,
+          "parent_cardinality": "1",
+          "child_cardinality": "0..N"
+        }
+      ]
+    },
+    "payments": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": true
+        },
+        {
+          "name": "order_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "amount_cents",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "status",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "request_key",
+          "type": "varchar(128)",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "paid_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "now()",
+          "identity": false
+        }
+      ],
+      "pk": [
+        "id"
+      ],
+      "unique": [
+        [
+          "order_id"
+        ],
+        [
+          "request_key"
+        ]
+      ],
+      "checks": [
+        "amount_cents >= 0",
+        "status IN ('SUCCEEDED')"
+      ],
+      "fk": [
+        {
+          "columns": [
+            "order_id"
+          ],
+          "table": "orders",
+          "ref_columns": [
+            "id"
+          ],
+          "name": null,
+          "parent_cardinality": "1",
+          "child_cardinality": "0..1"
+        }
+      ]
+    },
+    "user_coupons": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": true
+        },
+        {
+          "name": "user_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "template_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "status",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": "'AVAILABLE'",
+          "identity": false
+        },
+        {
+          "name": "redeemed_order_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "issued_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "now()",
+          "identity": false
+        },
+        {
+          "name": "redeemed_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "default": null,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "id"
+      ],
+      "unique": [
+        [
+          "redeemed_order_id"
+        ]
+      ],
+      "checks": [
+        "status IN ('AVAILABLE', 'REDEEMED', 'EXPIRED')",
+        "(status = 'REDEEMED' AND redeemed_order_id IS NOT NULL AND redeemed_at IS NOT NULL) OR (status <> 'REDEEMED' AND redeemed_order_id IS NULL AND redeemed_at IS NULL)"
+      ],
+      "fk": [
+        {
+          "columns": [
+            "user_id"
+          ],
+          "table": "users",
+          "ref_columns": [
+            "id"
+          ],
+          "name": null,
+          "parent_cardinality": "1",
+          "child_cardinality": "0..N"
+        },
+        {
+          "columns": [
+            "template_id"
+          ],
+          "table": "coupon_templates",
+          "ref_columns": [
+            "id"
+          ],
+          "name": null,
+          "parent_cardinality": "1",
+          "child_cardinality": "0..N"
+        },
+        {
+          "columns": [
+            "redeemed_order_id"
+          ],
+          "table": "orders",
+          "ref_columns": [
+            "id"
+          ],
+          "name": null,
+          "parent_cardinality": "0..1",
+          "child_cardinality": "0..1"
+        }
+      ]
+    },
+    "inventory_ledger": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": true
+        },
+        {
+          "name": "store_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "product_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "delta_qty",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "reason",
+          "type": "varchar(30)",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "order_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "operator_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "now()",
+          "identity": false
+        }
+      ],
+      "pk": [
+        "id"
+      ],
+      "unique": [],
+      "checks": [
+        "delta_qty <> 0",
+        "reason IN ('SALE', 'RESTOCK', 'ADJUSTMENT')"
+      ],
+      "fk": [
+        {
+          "columns": [
+            "order_id"
+          ],
+          "table": "orders",
+          "ref_columns": [
+            "id"
+          ],
+          "name": null,
+          "parent_cardinality": "0..1",
+          "child_cardinality": "0..N"
+        },
+        {
+          "columns": [
+            "operator_id"
+          ],
+          "table": "users",
+          "ref_columns": [
+            "id"
+          ],
+          "name": null,
+          "parent_cardinality": "0..1",
+          "child_cardinality": "0..N"
+        },
+        {
+          "columns": [
+            "store_id",
+            "product_id"
+          ],
+          "table": "inventory",
+          "ref_columns": [
+            "store_id",
+            "product_id"
+          ],
+          "name": null,
+          "parent_cardinality": "1",
+          "child_cardinality": "0..N"
+        }
+      ]
+    },
+    "points_ledger": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": true
+        },
+        {
+          "name": "account_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "order_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "delta_points",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "reason",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "balance_before",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "balance_after",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "operator_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "now()",
+          "identity": false
+        }
+      ],
+      "pk": [
+        "id"
+      ],
+      "unique": [],
+      "checks": [
+        "delta_points <> 0",
+        "reason IN ('EARN', 'REDEEM', 'ADJUST')",
+        "balance_before >= 0",
+        "balance_after >= 0",
+        "balance_after = balance_before + delta_points"
+      ],
+      "fk": [
+        {
+          "columns": [
+            "account_id"
+          ],
+          "table": "member_accounts",
+          "ref_columns": [
+            "id"
+          ],
+          "name": null,
+          "parent_cardinality": "1",
+          "child_cardinality": "0..N"
+        },
+        {
+          "columns": [
+            "order_id"
+          ],
+          "table": "orders",
+          "ref_columns": [
+            "id"
+          ],
+          "name": null,
+          "parent_cardinality": "0..1",
+          "child_cardinality": "0..N"
+        },
+        {
+          "columns": [
+            "operator_id"
+          ],
+          "table": "users",
+          "ref_columns": [
+            "id"
+          ],
+          "name": null,
+          "parent_cardinality": "0..1",
+          "child_cardinality": "0..N"
+        }
+      ]
+    },
+    "idempotency_requests": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": true
+        },
+        {
+          "name": "actor_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "scope",
+          "type": "varchar(64)",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "request_key",
+          "type": "varchar(128)",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "payload_hash",
+          "type": "varchar(128)",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "resource_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "status",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "now()",
+          "identity": false
+        }
+      ],
+      "pk": [
+        "id"
+      ],
+      "unique": [
+        [
+          "actor_id",
+          "scope",
+          "request_key"
+        ]
+      ],
+      "checks": [
+        "status IN ('IN_PROGRESS', 'COMPLETED')"
+      ],
+      "fk": [
+        {
+          "columns": [
+            "actor_id"
+          ],
+          "table": "users",
+          "ref_columns": [
+            "id"
+          ],
+          "name": null,
+          "parent_cardinality": "1",
+          "child_cardinality": "0..N"
+        }
+      ]
+    },
+    "audit_logs": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": true
+        },
+        {
+          "name": "actor_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "action",
+          "type": "varchar(100)",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "target_type",
+          "type": "varchar(80)",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "target_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "detail",
+          "type": "jsonb",
+          "nullable": false,
+          "default": "'{}'::jsonb",
+          "identity": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "now()",
+          "identity": false
+        }
+      ],
+      "pk": [
+        "id"
+      ],
+      "unique": [],
+      "checks": [],
+      "fk": [
+        {
+          "columns": [
+            "actor_id"
+          ],
+          "table": "users",
+          "ref_columns": [
+            "id"
+          ],
+          "name": null,
+          "parent_cardinality": "0..1",
+          "child_cardinality": "0..N"
+        }
+      ]
+    },
+    "agent_runs": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": true
+        },
+        {
+          "name": "operator_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "question",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "status",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "answer",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "error_code",
+          "type": "varchar(80)",
+          "nullable": true,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "now()",
+          "identity": false
+        },
+        {
+          "name": "finished_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "default": null,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "id"
+      ],
+      "unique": [],
+      "checks": [
+        "status IN ('RUNNING', 'SUCCEEDED', 'FAILED')"
+      ],
+      "fk": [
+        {
+          "columns": [
+            "operator_id"
+          ],
+          "table": "users",
+          "ref_columns": [
+            "id"
+          ],
+          "name": null,
+          "parent_cardinality": "1",
+          "child_cardinality": "0..N"
+        }
+      ]
+    },
+    "agent_tool_calls": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": true
+        },
+        {
+          "name": "run_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "tool_name",
+          "type": "varchar(100)",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "args",
+          "type": "jsonb",
+          "nullable": false,
+          "default": "'{}'::jsonb",
+          "identity": false
+        },
+        {
+          "name": "result",
+          "type": "jsonb",
+          "nullable": true,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "duration_ms",
+          "type": "integer",
+          "nullable": true,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "status",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "now()",
+          "identity": false
+        }
+      ],
+      "pk": [
+        "id"
+      ],
+      "unique": [],
+      "checks": [
+        "duration_ms >= 0",
+        "status IN ('SUCCEEDED', 'FAILED')"
+      ],
+      "fk": [
+        {
+          "columns": [
+            "run_id"
+          ],
+          "table": "agent_runs",
+          "ref_columns": [
+            "id"
+          ],
+          "name": null,
+          "parent_cardinality": "1",
+          "child_cardinality": "0..N"
+        }
+      ]
+    },
+    "price_recommendations": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": true
+        },
+        {
+          "name": "store_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "product_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "agent_run_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "direction",
+          "type": "varchar(24)",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "baseline_price_cents",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "baseline_price_version",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "suggested_price_cents",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "metrics_snapshot",
+          "type": "jsonb",
+          "nullable": false,
+          "default": "'{}'::jsonb",
+          "identity": false
+        },
+        {
+          "name": "reason",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "status",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": "'PENDING'",
+          "identity": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "now()",
+          "identity": false
+        },
+        {
+          "name": "reviewed_by",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "reviewed_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "default": null,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "id"
+      ],
+      "unique": [],
+      "checks": [
+        "direction IN ('PRICE_INCREASE', 'DISCOUNT_PRICE')",
+        "baseline_price_cents >= 0",
+        "baseline_price_version > 0",
+        "suggested_price_cents >= 0",
+        "status IN ('PENDING', 'APPROVED', 'REJECTED', 'STALE')"
+      ],
+      "fk": [
+        {
+          "columns": [
+            "agent_run_id"
+          ],
+          "table": "agent_runs",
+          "ref_columns": [
+            "id"
+          ],
+          "name": null,
+          "parent_cardinality": "0..1",
+          "child_cardinality": "0..N"
+        },
+        {
+          "columns": [
+            "reviewed_by"
+          ],
+          "table": "users",
+          "ref_columns": [
+            "id"
+          ],
+          "name": null,
+          "parent_cardinality": "0..1",
+          "child_cardinality": "0..N"
+        },
+        {
+          "columns": [
+            "store_id",
+            "product_id"
+          ],
+          "table": "store_products",
+          "ref_columns": [
+            "store_id",
+            "product_id"
+          ],
+          "name": null,
+          "parent_cardinality": "1",
+          "child_cardinality": "0..N"
+        }
+      ]
+    },
+    "store_price_changes": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": true
+        },
+        {
+          "name": "store_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "product_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "source",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "recommendation_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "old_price_cents",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "new_price_cents",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "old_version",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "new_version",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "operator_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "reason",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false
+        },
+        {
+          "name": "changed_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "now()",
+          "identity": false
+        }
+      ],
+      "pk": [
+        "id"
+      ],
+      "unique": [
+        [
+          "recommendation_id"
+        ]
+      ],
+      "checks": [
+        "source IN ('MANUAL', 'RECOMMENDATION')",
+        "old_price_cents >= 0",
+        "new_price_cents >= 0",
+        "old_version > 0",
+        "new_version = old_version + 1",
+        "old_price_cents <> new_price_cents",
+        "(source = 'MANUAL' AND recommendation_id IS NULL) OR (source = 'RECOMMENDATION' AND recommendation_id IS NOT NULL)"
+      ],
+      "fk": [
+        {
+          "columns": [
+            "recommendation_id"
+          ],
+          "table": "price_recommendations",
+          "ref_columns": [
+            "id"
+          ],
+          "name": null,
+          "parent_cardinality": "0..1",
+          "child_cardinality": "0..1"
+        },
+        {
+          "columns": [
+            "operator_id"
+          ],
+          "table": "users",
+          "ref_columns": [
+            "id"
+          ],
+          "name": null,
+          "parent_cardinality": "1",
+          "child_cardinality": "0..N"
+        },
+        {
+          "columns": [
+            "store_id",
+            "product_id"
+          ],
+          "table": "store_products",
+          "ref_columns": [
+            "store_id",
+            "product_id"
+          ],
+          "name": null,
+          "parent_cardinality": "1",
+          "child_cardinality": "0..N"
+        }
+      ]
+    }
+  },
+  "indexes": [
+    {
+      "name": "ix_orders_user_created",
+      "table": "orders",
+      "keys": "user_id, created_at DESC",
+      "where": null
+    },
+    {
+      "name": "ix_orders_store_status_paid",
+      "table": "orders",
+      "keys": "store_id, status, paid_at DESC",
+      "where": null
+    },
+    {
+      "name": "ix_orders_employee_paid",
+      "table": "orders",
+      "keys": "employee_id, paid_at DESC",
+      "where": "employee_id IS NOT NULL"
+    },
+    {
+      "name": "ix_order_items_order",
+      "table": "order_items",
+      "keys": "order_id",
+      "where": null
+    },
+    {
+      "name": "ix_user_coupons_user_status",
+      "table": "user_coupons",
+      "keys": "user_id, status",
+      "where": null
+    },
+    {
+      "name": "ix_inventory_ledger_store_time",
+      "table": "inventory_ledger",
+      "keys": "store_id, created_at DESC",
+      "where": null
+    },
+    {
+      "name": "ix_points_ledger_account_time",
+      "table": "points_ledger",
+      "keys": "account_id, created_at DESC",
+      "where": null
+    },
+    {
+      "name": "ix_agent_tool_calls_run_time",
+      "table": "agent_tool_calls",
+      "keys": "run_id, created_at DESC",
+      "where": null
+    },
+    {
+      "name": "ix_price_rec_sku_status_time",
+      "table": "price_recommendations",
+      "keys": "store_id, product_id, status, created_at DESC",
+      "where": null
+    },
+    {
+      "name": "ix_price_changes_sku_time",
+      "table": "store_price_changes",
+      "keys": "store_id, product_id, changed_at DESC",
+      "where": null
+    }
+  ],
+  "counts": {
+    "tables": 23,
+    "columns": 176,
+    "pk": 23,
+    "fk": 39,
+    "unique": 12,
+    "checks": 68,
+    "explicit_indexes": 10
+  }
+}
