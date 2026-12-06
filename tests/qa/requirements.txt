@@ -1,0 +1,5 @@
+# 测试依赖与业务部署依赖分开管理。
+pytest>=8,<10
+httpx>=0.28,<1
+psycopg[binary]>=3.2,<4
+python-dotenv>=1,<2
