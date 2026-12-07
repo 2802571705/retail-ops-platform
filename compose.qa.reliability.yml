@@ -1,0 +1,19 @@
+# 仅用于独立 QA Compose 项目；模型请求不离开容器网络。
+services:
+  qa-model:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    volumes:
+      - ./tests/qa/reliability_model.py:/qa_model.py:ro
+    command: [python, /qa_model.py]
+  backend:
+    environment:
+      LLM_API_URL: http://qa-model:8080/chat/completions
+      LLM_API_KEY: qa-reliability-only
+      LLM_MODEL: qa-controlled-model
+      LLM_TIMEOUT_SECONDS: '30'
+      NO_PROXY: qa-model,mcp,db,127.0.0.1,localhost
+    depends_on:
+      qa-model:
+        condition: service_started
