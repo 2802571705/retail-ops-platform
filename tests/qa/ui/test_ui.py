@@ -50,7 +50,8 @@ def test_02_store_admin_bundle_and_inventory(page: Page, ui_context: dict) -> No
     product_name = ui_context["product"]["name"]
 
     click_nav(page, "商品管理")
-    expect(page.get_by_text(product_name, exact=True)).to_be_visible(timeout=15000)
+    product_cell = page.get_by_role("cell").filter(has_text=product_name).filter(has_text=ui_context["product"]["sku"])
+    expect(product_cell).to_be_visible(timeout=15000)
 
     click_nav(page, "套餐管理")
     page.get_by_role("button", name="新建套餐").click()
@@ -84,13 +85,15 @@ def test_03_consumer_bundle_order_payment_and_member(page: Page, ui_context: dic
     expect(submit).to_be_enabled(timeout=10000)
     submit.click()
     expect(page.get_by_role("heading", name="待支付")).to_be_visible(timeout=15000)
-    expect(page.get_by_text(bundle_name, exact=True)).to_be_visible()
+    expect(page.locator(".detail .order-items").get_by_text(bundle_name, exact=True)).to_be_visible()
     accept_confirm(page)
     page.get_by_role("button", name="确认支付").click()
     expect(page.get_by_role("heading", name="已支付")).to_be_visible(timeout=15000)
 
     click_nav(page, "会员中心")
-    points_text = page.locator(".points-value").inner_text(timeout=15000)
+    points_value = page.locator(".points-value")
+    expect(points_value).to_have_text(re.compile(r"^\d+\s*积分$"), timeout=15000)
+    points_text = points_value.inner_text()
     points = int(re.search(r"\d+", points_text).group())
     assert points > 0, f"支付完成后会员积分应大于0，实际为：{points_text}"
 
@@ -102,9 +105,12 @@ def test_04_store_admin_points_coupon_create_and_issue(page: Page, ui_context: d
     display_name = ui_context["consumer"]["display_name"]
 
     click_nav(page, "会员与积分")
-    row = page.get_by_role("row").filter(has_text=consumer_id)
+    row = page.get_by_role("row").filter(
+        has=page.get_by_role("cell", name=consumer_id, exact=True)
+    )
     expect(row).to_be_visible(timeout=15000)
     row.get_by_role("button", name="详情 / 调整").click()
+    expect(page.locator(".admin-editor").get_by_text(re.compile(r"^本店消费"))).to_be_visible(timeout=15000)
     page.get_by_label("积分变动（正数增加，负数扣减）").fill("10")
     page.get_by_label("调整原因").fill("QA 浏览器端到端积分调整")
     page.get_by_role("button", name="确认提交").click()
@@ -117,14 +123,25 @@ def test_04_store_admin_points_coupon_create_and_issue(page: Page, ui_context: d
     page.get_by_label("最低消费（元）").fill("10.00")
     page.get_by_label("优惠金额（元）").fill("1.00")
     now = datetime.now(ZoneInfo("Asia/Shanghai"))
-    start = (now - timedelta(days=1)).replace(microsecond=0).strftime("%Y-%m-%d %H:%M:%S")
-    end = (now + timedelta(days=30)).replace(microsecond=0).strftime("%Y-%m-%d %H:%M:%S")
-    start_input = page.locator("input[placeholder='请选择开始时间']")
-    end_input = page.locator("input[placeholder='请选择结束时间']")
-    start_input.fill(start)
-    start_input.press("Enter")
-    end_input.fill(end)
-    end_input.press("Enter")
+    # 通过日期面板确认选值，避免 Enter 键触发外层表单提交。
+    for placeholder, target in (
+        ("请选择开始时间", now - timedelta(days=1)),
+        ("请选择结束时间", now + timedelta(days=30)),
+    ):
+        date_input = page.get_by_placeholder(placeholder, exact=True)
+        date_input.click()
+        popup = page.locator(".ant-picker-dropdown:visible")
+        expect(popup).to_be_visible()
+        month_delta = (target.year - now.year) * 12 + target.month - now.month
+        for _ in range(abs(month_delta)):
+            direction = "next" if month_delta > 0 else "prev"
+            popup.locator(f".ant-picker-header-{direction}-btn").click()
+        date_text = target.strftime("%Y-%m-%d")
+        popup.locator(f'td[title="{date_text}"]').click()
+        # Ant Design 会自动给双字中文按钮插入空格，按日期组件的确认按钮类名定位。
+        popup.locator("button.ant-picker-ok").click()
+        expect(popup).not_to_be_visible()
+        expect(date_input).to_have_value(re.compile(rf"^{date_text} \d{{2}}:\d{{2}}:\d{{2}}$"))
     page.get_by_role("button", name="确认提交").click()
     expect(page.get_by_text("优惠券模板已保存。", exact=True)).to_be_visible(timeout=15000)
 
@@ -148,7 +165,7 @@ def test_05_consumer_coupon_redemption_and_cancel(page: Page, ui_context: dict) 
     coupon_select.select_option(label=f"{ui_context['coupon']['name']} · 减¥1.00")
     page.get_by_role("button", name="提交订单").click()
     expect(page.get_by_role("heading", name="待支付")).to_be_visible(timeout=15000)
-    expect(page.get_by_text("¥14.00", exact=True)).to_be_visible()
+    expect(page.locator(".detail-totals .total").get_by_text("¥14.00", exact=True)).to_be_visible()
     accept_confirm(page)
     page.get_by_role("button", name="确认支付").click()
     expect(page.get_by_role("heading", name="已支付")).to_be_visible(timeout=15000)
@@ -169,7 +186,9 @@ def test_06_store_counter_order_payment_and_fulfillment(page: Page, ui_context: 
     page.get_by_label("消费者 ID（首次到店可直接输入）").fill(str(ui_context["consumer"]["id"]))
     page.get_by_label(f"{ui_context['product']['name']} 数量").fill("1")
     page.get_by_role("button", name="确认提交").click()
-    expect(page.get_by_role("heading", name=re.compile(r"订单 #\d+"))).to_be_visible(timeout=15000)
+    order_heading = page.get_by_role("heading", name=re.compile(r"订单 #\d+"))
+    expect(order_heading).to_be_visible(timeout=15000)
+    counter_order_id = int(re.search(r"\d+", order_heading.inner_text()).group())
 
     accept_confirm(page)
     page.get_by_role("button", name="确认支付").click()
@@ -177,6 +196,7 @@ def test_06_store_counter_order_payment_and_fulfillment(page: Page, ui_context: 
     accept_confirm(page)
     page.get_by_role("button", name="完成制作").click()
     expect(page.get_by_text("已完成", exact=True)).to_be_visible(timeout=15000)
+    ui_context["counter_order_id"] = counter_order_id
 
 
 def test_07_hq_sales_detail_and_analytics_pages(page: Page, ui_context: dict) -> None:
@@ -185,7 +205,10 @@ def test_07_hq_sales_detail_and_analytics_pages(page: Page, ui_context: dict) ->
     expect(page.get_by_role("heading", name="经营总览")).to_be_visible(timeout=15000)
     page.get_by_role("button", name="查看销售明细").click()
     page.get_by_role("button", name="逐笔成交明细").click()
-    expect(page.get_by_text(ui_context["product"]["name"], exact=True)).to_be_visible(timeout=15000)
+    sales_row = page.locator(".sales-detail-scroll").get_by_role("row").filter(
+        has=page.get_by_role("cell", name=f"#{ui_context['counter_order_id']}", exact=True)
+    )
+    expect(sales_row.get_by_role("cell", name=ui_context["product"]["name"], exact=True)).to_be_visible(timeout=15000)
 
     for label in ["门店业绩", "商品销量", "会员消费", "员工业绩", "促销效果", "库存预警"]:
         click_nav(page, label)
@@ -199,22 +222,26 @@ def test_08_hq_store_employee_management_and_employee_login(page: Page, ui_conte
     click_nav(page, "门店管理")
     page.get_by_role("button", name="新增门店").click()
     new_store_name = f"QA总部新建门店-{ui_context['run_suffix']}"
-    page.get_by_label("门店名称").fill(new_store_name)
-    page.get_by_label("城市").fill("长沙")
-    page.get_by_label("地址").fill("QA 总部管理页面创建地址")
-    page.get_by_label("营业状态").select_option("OPEN")
-    page.get_by_role("button", name="确认保存").click()
+    editor = page.locator(".hq-editor")
+    editor.get_by_label("门店名称").fill(new_store_name)
+    editor.get_by_label("城市").fill("长沙")
+    editor.get_by_label("地址").fill("QA 总部管理页面创建地址")
+    editor.get_by_label("营业状态").select_option("OPEN")
+    editor.get_by_role("button", name="确认保存").click()
     expect(page.get_by_text("门店信息已保存。", exact=True)).to_be_visible(timeout=15000)
 
     click_nav(page, "员工管理")
+    # 员工列表按 ID 升序分页，先限定到本轮夹具门店。
+    store_id = str(ui_context["store"]["id"])
+    page.locator(".hq-inline").get_by_label("所属门店").select_option(store_id, timeout=15000)
     page.get_by_role("button", name="新增员工").click()
     employee = ui_context["employee_to_create"]
-    page.get_by_label("员工姓名").fill(employee["name"])
-    page.get_by_label("所属门店").select_option(str(ui_context["store"]["id"]))
-    page.get_by_label("登录账号").select_option("true")
-    page.get_by_label("登录邮箱").fill(employee["email"])
-    page.get_by_label("初始密码").fill(employee["password"])
-    page.get_by_role("button", name="确认保存").click()
+    editor.get_by_label("员工姓名").fill(employee["name"])
+    editor.get_by_label("所属门店").select_option(store_id)
+    editor.get_by_label("登录账号").select_option("true")
+    editor.get_by_label("登录邮箱").fill(employee["email"])
+    editor.get_by_label("初始密码").fill(employee["password"])
+    editor.get_by_role("button", name="确认保存").click()
     expect(page.get_by_text(employee["email"], exact=True)).to_be_visible(timeout=15000)
 
     page.get_by_role("button", name="退出").click()
@@ -229,9 +256,16 @@ def test_09_mobile_consumer_catalog_and_cart(page: Page, ui_context: dict) -> No
     """在移动端视口完成登录、商品选择和购物车交互。"""
     page.set_viewport_size({"width": 390, "height": 844})
     login(page, ui_context, ui_context["consumer"], "普通用户")
-    page.get_by_label("切换门店").select_option(str(ui_context["store"]["id"]))
+    # 等待初始门店渲染，再切换到本轮测试门店并确认页面已切换。
+    selected_store = page.locator(".store-panel h2")
+    expect(selected_store).not_to_have_text("暂无营业门店", timeout=15000)
+    store_select = page.get_by_label("切换门店")
+    store_id = str(ui_context["store"]["id"])
+    store_select.select_option(store_id)
+    expect(store_select).to_have_value(store_id, timeout=15000)
+    expect(selected_store).to_have_text(ui_context["store"]["name"], timeout=15000)
     product_name = ui_context["product"]["name"]
-    add = page.get_by_role("button", name=f"添加{product_name}")
+    add = page.get_by_role("button", name=f"添加{product_name}", exact=True)
     expect(add).to_be_visible(timeout=15000)
     add.click()
     expect(page.get_by_role("heading", name="购物车")).to_be_visible()
