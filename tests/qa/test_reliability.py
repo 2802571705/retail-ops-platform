@@ -1,6 +1,7 @@
 """QA.4A：真实容器故障、支付恢复、备份恢复与 Agent 槽位释放。"""
 import json
 import os
+import re
 import subprocess
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -247,12 +248,39 @@ def digest(conn):
     return facts
 
 
+def _normalize_check_def(definition):
+    # 仅统一实测的枚举数组转换形式：varchar[] 整体转 text[]，等价于逐个常量转 text。
+    # 保留列类型转换、比较运算符、字面值及所有逻辑分组，不处理其他约束表达式。
+    if not definition.startswith('CHECK ('):
+        return definition
+    literal = r"'[A-Z_][A-Z_0-9]*'::character varying"
+    pattern = rf"\b(ANY|ALL) \(\(ARRAY\[({literal}(?:, {literal})*)\]\)::text\[\]\)"
+    def rewrite(match):
+        items = ', '.join(f'({item})::text' for item in match.group(2).split(', '))
+        return f'{match.group(1)} (ARRAY[{items}])'
+    return re.sub(pattern, rewrite, definition)
+
+
 def schema(conn):
+    # PostgreSQL 18 的 NOT NULL 可空性由字段查询比较，不重复比较其系统目录表示。
     queries=["SELECT table_name,column_name,data_type,is_nullable,column_default FROM information_schema.columns WHERE table_schema='public' ORDER BY table_name,ordinal_position",
-             "SELECT conrelid::regclass::text AS tbl,conname,pg_get_constraintdef(oid) AS def FROM pg_constraint WHERE connamespace='public'::regnamespace ORDER BY 1,2",
+             "SELECT conrelid::regclass::text AS tbl,conname,pg_get_constraintdef(oid) AS def FROM pg_constraint WHERE connamespace='public'::regnamespace AND contype <> 'n' ORDER BY 1,2",
              "SELECT tablename,indexname,indexdef FROM pg_indexes WHERE schemaname='public' ORDER BY 1,2",
              "SELECT sequencename,start_value,min_value,max_value,increment_by,cycle,cache_size,last_value FROM pg_sequences WHERE schemaname='public' ORDER BY sequencename"]
-    return [conn.execute(q).fetchall() for q in queries]
+    result = [conn.execute(q).fetchall() for q in queries]
+    result[1] = [{**row, 'def': _normalize_check_def(row['def'])} for row in result[1]]
+    return result
+
+
+def _r07_diff(expected, actual, limit=12):
+    # 输出可读的缺失项和多余项，避免 pytest 将长列表截断后无法定位差异。
+    from collections import Counter
+    def key(value):
+        return json.dumps(value, ensure_ascii=False, sort_keys=True, default=str)
+    left, right = Counter(map(key, expected)), Counter(map(key, actual))
+    missing = list((left - right).elements())[:limit]
+    extra = list((right - left).elements())[:limit]
+    return ([json.loads(x) for x in missing], [json.loads(x) for x in extra])
 
 
 def test_R07_backup_restore(db,compose):
@@ -267,7 +295,22 @@ def test_R07_backup_restore(db,compose):
         start=time.monotonic(); cli('createdb','-U',user,name)
         cli('pg_restore','-U',user,'-d',name,'--exit-on-error',archive)
         with psycopg.connect(host='127.0.0.1',port=5434,dbname=name,user=user,password=cfg['POSTGRES_PASSWORD'],row_factory=dict_row,autocommit=True) as restored:
-            assert schema(restored)==structure and digest(restored)==before
+            restored_schema=schema(restored)
+            restored_digest=digest(restored)
+            section_names=['columns','constraints','indexes','sequences']
+            schema_ok=restored_schema==structure
+            digest_ok=restored_digest==before
+            if not schema_ok:
+                for i,section in enumerate(section_names):
+                    if restored_schema[i] != structure[i]:
+                        missing,extra=_r07_diff(structure[i],restored_schema[i])
+                        print(f'R07_SCHEMA_DIFF section={section} missing_in_restore={json.dumps(missing,ensure_ascii=False,default=str)}')
+                        print(f'R07_SCHEMA_DIFF section={section} extra_in_restore={json.dumps(extra,ensure_ascii=False,default=str)}')
+            if not digest_ok:
+                for table in sorted(set(before)|set(restored_digest)):
+                    if before.get(table) != restored_digest.get(table):
+                        print(f'R07_DATA_DIFF table={table} source={before.get(table)} restored={restored_digest.get(table)}')
+            assert schema_ok and digest_ok, f'R07 restore mismatch: schema_ok={schema_ok}, data_digest_ok={digest_ok}'
         print(f'R07 tables={len(before)} rows={sum(x["n"] for x in before.values())} dump={backup_seconds:.3f}s restore+校验={time.monotonic()-start:.3f}s')
     finally:
         cli('dropdb','-U',user,'--if-exists',name); cli('rm','-f',archive)

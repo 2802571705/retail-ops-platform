@@ -44,7 +44,7 @@ docker compose @qa up -d --remove-orphans
 | R04 | 1 | 停 MCP，实际 Agent 问答与目录、支付、规则查询 | MCP_UNAVAILABLE，普通订单支付正确；重启 MCP 后使用容器内模型完成真实工具查询。 |
 | R05 | 4 | HTTP 429、500、坏 JSON、真实 HTTP 读取超时（模型替身延迟32秒，Host超时30秒） | FAILED 和正确错误码，业务快照不变，释放 advisory lock，后续正常问答成功。 |
 | R06 | 1 | 本地模型暂停，确认 RUNNING 已提交且全局锁占用，再终止 QA backend | 重启后新问答成功、业务事实不变、槽位释放；旧 run 若仍 RUNNING 则 XFAIL，属于明确恢复缺口。进程终止测试不是浏览器取消语义测试。 |
-| R07 | 1 | pg_dump -Fc，pg_restore 到随机独立库 | 全部 public 表逐表行数及顺序无关的行内容摘要、列定义、约束、索引、序列状态一致；记录备份和恢复+校验耗时；临时转储和恢复库仅测试结束时删除。未验证自动备份、PITR 或灾备 SLA。 |
+| R07 | 1 | pg_dump -Fc，pg_restore 到随机独立库 | 全部 public 表逐表行数及顺序无关的行内容摘要、列定义、业务约束、索引、序列状态一致；PostgreSQL 18 的 NOT NULL 在 information_schema.columns.is_nullable 中比较，不重复比较 pg_constraint 的 contype=n 系统目录记录（升级前后目录表示可能不同）；记录备份和恢复+校验耗时；临时转储和恢复库仅测试结束时删除。未验证自动备份、PITR 或灾备 SLA。 |
 | R08 | 1 | 2条实际问答暂停模型响应；第三请求发送；释放后一个正常一个429失败；另以独立会话占满两槽验证拒绝 | 真实 pg_locks 观测2槽；第三请求在观察点未完成且未建 run；恢复后第三成功；全部锁释放；外部会话占满时 HTTP429 AGENT_BUSY；最终可用。客户端发出第三请求不能严格证明到达某个内部 await，独立占槽验证确定的全局拒绝路径。 |
 
 合计 11；预计 10 PASS、1 XFAIL（R06 取决于实际观察）。如 R06 正常修复并记录 FAILED，则 11 PASS。此前 QA.3 的错误金额判定器修正不涉及生产源码。
