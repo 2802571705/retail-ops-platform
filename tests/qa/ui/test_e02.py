@@ -157,7 +157,9 @@ def test_e02_05_stale_price_recommendation(page):
     scope=page.locator("section.panel").filter(has=page.get_by_role("heading",name="经营分析范围",exact=True))
     scope.get_by_label("开始日期").fill(yesterday.isoformat())
     scope.get_by_label("结束日期").fill(yesterday.isoformat())
-    scope.get_by_label("门店",exact=True).select_option(str(sid))
+    store_select=scope.locator(".agent-fields select")
+    store_select.select_option(str(sid))
+    expect(store_select).to_have_value(str(sid))
     rules=page.locator("section.panel").filter(has=page.get_by_role("heading",name="确定性经营规则",exact=True))
     rules.get_by_role("button",name="查询实际数据",exact=True).click()
     row=rules.get_by_role("row").filter(has_text=ctx["product"]["name"])
@@ -179,7 +181,7 @@ def test_e02_05_stale_price_recommendation(page):
         approval.get_by_role("button",name="确认批准",exact=True).click()
     assert result.value.status==409 and result.value.json()["error"]["code"]=="PRICE_VERSION_CONFLICT"
     expect(page.get_by_role("alert")).to_contain_text("建议已失效",timeout=15000)
-    approval.get_by_label("审核状态").select_option("STALE")
+    approval.locator(".agent-fields select").select_option("STALE")
     expect(r).to_contain_text("已失效",timeout=15000)
     assert rows("SELECT status,reviewed_by,reviewed_at IS NOT NULL FROM price_recommendations WHERE id=%s",rid)==[("STALE",ctx["hq_admin"]["id"],True)]
     assert rows("SELECT price_cents,price_version FROM store_products WHERE store_id=%s AND product_id=%s",sid,pid)==[(1600,2)]

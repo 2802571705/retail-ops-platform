@@ -1,0 +1,17 @@
+{
+  "case": "E05",
+  "git_commit": "dfbaf3f461ef577cb64858f07b99183141e2dbce",
+  "compose_project": "retailops_e05_bf86eecc",
+  "db_port": 50077,
+  "web_port": 50078,
+  "database": "retailops_e05",
+  "schema_tables": 24,
+  "migration": "20261115_0001",
+  "static_asset": "DRINK-001.jpg",
+  "order_id": 1,
+  "stock": 199,
+  "points": 15,
+  "persistence_after_restart": true,
+  "platform": "nt",
+  "result": "PASS"
+}

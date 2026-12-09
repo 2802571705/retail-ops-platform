@@ -1,0 +1,15 @@
+{
+  "case": "E03_chromium_1280x720",
+  "browser": "chromium",
+  "browser_version": "159.0.8154.6",
+  "viewport": [
+    1280,
+    720
+  ],
+  "order_id": 50349,
+  "keyboard_focus": true,
+  "coupon_date_picker": true,
+  "long_chinese_text": true,
+  "chart_and_daily_values": true,
+  "result": "PASS"
+}

@@ -1,0 +1,9 @@
+{
+  "case": "E02_05",
+  "recommendation_id": 17,
+  "conflict": "PRICE_VERSION_CONFLICT",
+  "status": "STALE",
+  "price_cents": 1600,
+  "price_version": 2,
+  "result": "PASS"
+}

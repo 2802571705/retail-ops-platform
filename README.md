@@ -222,3 +222,12 @@ flowchart LR
 新增及修改代码使用中文注释和 Docstring；变量、类、函数、API 和数据库字段保持规范英文命名。现有业务源码不做无关重构。
 
 项目当前完成本机 Docker Compose 部署（由项目使用者确认）。源码公开前需确认课程作品权属、第三方素材授权及拟采用的开源许可证；未确认前不宣称已采用某个开源许可证，也不将真实数据库或密钥随仓库发布。
+
+## 9. 测试开发专项与验收证据
+
+2026-12-09 分阶段验收快照（不是单次全量CI）见 [QA总报告](docs/qa/QA_FINAL_REPORT.md)、[需求追踪矩阵](docs/qa/TRACEABILITY_MATRIX.csv) 与 [缺陷台账](docs/qa/DEFECT_REGISTER.md)。
+
+- 累计332 PASS、2 XFAIL、1项浏览器定位器失败待定向复测；原9项浏览器测试、三端混合交易与SQL对账、四组Chromium/Firefox兼容性、独立Docker部署及重启持久化已通过。E02-05真实复测通过后累计333 PASS，具体以复测原始XML及证据为准。
+- 85分钟Locust负载：248,017个HTTP请求、49,799笔模拟支付、请求失败0、五阶段对账一致；100用户阶段84.01 RPS、P95 1.3秒。详见[性能报告](docs/qa/PERFORMANCE_REPORT.md)，仅代表历史本机QA环境。
+- 固定模型评测68/69自动通过，人工语义复核待完成；见[Agent评测报告](docs/qa/AGENT_EVAL_REPORT.md)。已知限制及E04真人验收未执行项均单独记录，不宣称生产级认证。
+- 独立部署验证基线为 `dfbaf3f461ef577cb64858f07b99183141e2dbce`；本机原始证据不随公开仓库分发，脱敏摘要见 [证据索引](docs/qa/EVIDENCE_INDEX.md)。

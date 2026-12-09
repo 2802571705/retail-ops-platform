@@ -1,0 +1,7 @@
+{
+  "case": "E02_04",
+  "order_id": 50347,
+  "real_http_status": 401,
+  "relogin": true,
+  "result": "PASS"
+}

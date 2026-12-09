@@ -1,0 +1,11 @@
+{
+  "case": "E02_03",
+  "order_id": 50346,
+  "create_key_reused": true,
+  "pay_key_reused": true,
+  "order_count": 1,
+  "payment_count": 1,
+  "stock": 199,
+  "points": 15,
+  "result": "PASS"
+}

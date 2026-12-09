@@ -1,0 +1,10 @@
+{
+  "case": "E02_02",
+  "order_id": 50345,
+  "error": "OUT_OF_STOCK",
+  "status": "CANCELLED",
+  "payment_count": 0,
+  "stock": 0,
+  "points": 0,
+  "result": "PASS"
+}

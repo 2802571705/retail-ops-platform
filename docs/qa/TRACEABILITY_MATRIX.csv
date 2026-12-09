@@ -1,0 +1,20 @@
+﻿需求/风险,覆盖范围,实际用例或批次,独立预期,状态,实际结果,证据,关联缺陷
+F/D,基础业务、DB约束、统计,QA.1A–D,固定夹具/SQL真值,PASS,200项历史有效PASS,交接§5.2,
+C/S,并发/权限/保密性,QA.2,共享库存/券/积分、角色及数据限制,PASS/XFAIL,38 PASS、1 XFAIL,交接§5.2,S06
+A,Agent/MCP确定性契约,QA.3,固定模型替身/真实MCP/SQL真值,PASS,65 PASS,交接§5.2,
+A-E,真实模型评测,23×3固定评测,精确JSON及工具证据,68/69 AUTO PASS,人工语义待复核,交接§5.4,E18
+R,可靠性与恢复,QA.4A,事务、锁、备份及恢复,PASS/XFAIL,10 PASS、1 XFAIL,交接§5.5,R06/R07
+P,性能及SQL,QA.4B,5阶段负载及4组计划对照,PASS,248017请求、49799模拟支付、SQL真值一致,交接§6,P04
+UI,基础三角色浏览器,test_ui.py 01–09,真实浏览器操作及断言,PASS,9 PASS,20261209_194040,
+E01,混合交易/线上履约/HQ,test_e01.py,2单5390分、库存196、积分43,PASS,SQL及UI对账PASS,20261209_195828,
+E02-01,价格版本,test_e02_01,409/新价1600,PASS,实际PASS,evidence/E02_01.json,
+E02-02,支付库存不足,test_e02_02,409/取消/0支付,PASS,实际PASS,evidence/E02_02.json,
+E02-03,建单及支付丢响应,test_e02_03,原键恢复/订单支付各1,PASS,实际PASS,evidence/E02_03.json,
+E02-04,登录失效,test_e02_04,真实401/重登支付,PASS,实际PASS,evidence/E02_04.json,
+E02-05,审批失效,test_e02_05,409 PRICE_VERSION_CONFLICT/STALE/1600 V2,FAIL / RETEST PENDING,定位器超时，未进入审批；待真实复测,20261209_202250_bf1d；成功后 evidence/E02_05_retest.json,E02-05
+E03-chromium-1280x720,浏览器兼容性,test_e03_compatibility,键盘/长文本/日期/交易/HQ图表,PASS,实际PASS,evidence/E03_chromium_1280x720.json,
+E03-chromium-1440x1000,浏览器兼容性,test_e03_compatibility,键盘/长文本/日期/交易/HQ图表,PASS,实际PASS,evidence/E03_chromium_1440x1000.json,
+E03-firefox-1280x720,浏览器兼容性,test_e03_compatibility,键盘/长文本/日期/交易/HQ图表,PASS,实际PASS,evidence/E03_firefox_1280x720.json,
+E03-firefox-1440x1000,浏览器兼容性,test_e03_compatibility,键盘/长文本/日期/交易/HQ图表,PASS,实际PASS,evidence/E03_firefox_1440x1000.json,
+E04,真人三角色任务,E04_验收记录.csv,真实任务与反馈,NOT RUN,三项未运行,20261209_202250_bf1d,E04
+E05,干净源码部署,test_e05.py,迁移/代理/静态资源/交易/重启,PASS,Windows Docker指定SHA通过,evidence/E05.json,E05

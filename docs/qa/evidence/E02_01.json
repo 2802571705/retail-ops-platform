@@ -1,0 +1,9 @@
+{
+  "case": "E02_01",
+  "order_id": 50344,
+  "price_changed": "409",
+  "new_price_cents": 1600,
+  "stock": 199,
+  "points": 16,
+  "result": "PASS"
+}

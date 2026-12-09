@@ -1,0 +1,33 @@
+{
+  "batch": "20261209_202250_bf1d",
+  "E02": {
+    "exit_code": 1,
+    "status": "FAIL",
+    "tests": 5,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 4
+  },
+  "E03": {
+    "exit_code": 0,
+    "status": "PASS",
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 4
+  },
+  "E04": {
+    "status": "NOT RUN"
+  },
+  "E05": {
+    "status": "PASS",
+    "tests": 1,
+    "passed": 1,
+    "git_commit": "dfbaf3f461ef577cb64858f07b99183141e2dbce",
+    "working_tree_dirty": true,
+    "database": "retailops_e05",
+    "platform": "Windows-11-10.0.26300-SP0"
+  }
+}
