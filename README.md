@@ -227,7 +227,7 @@ flowchart LR
 
 2026-12-09 分阶段验收快照（不是单次全量CI）见 [QA总报告](docs/qa/QA_FINAL_REPORT.md)、[需求追踪矩阵](docs/qa/TRACEABILITY_MATRIX.csv) 与 [缺陷台账](docs/qa/DEFECT_REGISTER.md)。
 
-- 累计332 PASS、2 XFAIL、1项浏览器定位器失败待定向复测；原9项浏览器测试、三端混合交易与SQL对账、四组Chromium/Firefox兼容性、独立Docker部署及重启持久化已通过。E02-05真实复测通过后累计333 PASS，具体以复测原始XML及证据为准。
+- 分阶段累计333 PASS、2 XFAIL（最后1项E02-05由项目使用者确认复测通过）；QA.4C共20项自动化用例确认通过，包括基础9项、三端混合交易与SQL对账、5项异常恢复、四组Chromium/Firefox兼容性、独立Docker部署及重启持久化。原始复测XML及证据由项目使用者保存。
 - 85分钟Locust负载：248,017个HTTP请求、49,799笔模拟支付、请求失败0、五阶段对账一致；100用户阶段84.01 RPS、P95 1.3秒。详见[性能报告](docs/qa/PERFORMANCE_REPORT.md)，仅代表历史本机QA环境。
 - 固定模型评测68/69自动通过，人工语义复核待完成；见[Agent评测报告](docs/qa/AGENT_EVAL_REPORT.md)。已知限制及E04真人验收未执行项均单独记录，不宣称生产级认证。
 - 独立部署验证基线为 `dfbaf3f461ef577cb64858f07b99183141e2dbce`；本机原始证据不随公开仓库分发，脱敏摘要见 [证据索引](docs/qa/EVIDENCE_INDEX.md)。

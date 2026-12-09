@@ -11,7 +11,7 @@ E02-01,价格版本,test_e02_01,409/新价1600,PASS,实际PASS,evidence/E02_01.j
 E02-02,支付库存不足,test_e02_02,409/取消/0支付,PASS,实际PASS,evidence/E02_02.json,
 E02-03,建单及支付丢响应,test_e02_03,原键恢复/订单支付各1,PASS,实际PASS,evidence/E02_03.json,
 E02-04,登录失效,test_e02_04,真实401/重登支付,PASS,实际PASS,evidence/E02_04.json,
-E02-05,审批失效,test_e02_05,409 PRICE_VERSION_CONFLICT/STALE/1600 V2,FAIL / RETEST PENDING,定位器超时，未进入审批；待真实复测,20261209_202250_bf1d；成功后 evidence/E02_05_retest.json,E02-05
+E02-05,审批失效,test_e02_05,409 PRICE_VERSION_CONFLICT/STALE/1600 V2,PASS（用户确认）,初次定位器超时；修复后用户确认定向复测通过,20261209_202250_bf1d；本机 evidence/E02_05_retest.json 与对应XML，未上传,E02-05
 E03-chromium-1280x720,浏览器兼容性,test_e03_compatibility,键盘/长文本/日期/交易/HQ图表,PASS,实际PASS,evidence/E03_chromium_1280x720.json,
 E03-chromium-1440x1000,浏览器兼容性,test_e03_compatibility,键盘/长文本/日期/交易/HQ图表,PASS,实际PASS,evidence/E03_chromium_1440x1000.json,
 E03-firefox-1280x720,浏览器兼容性,test_e03_compatibility,键盘/长文本/日期/交易/HQ图表,PASS,实际PASS,evidence/E03_firefox_1280x720.json,
