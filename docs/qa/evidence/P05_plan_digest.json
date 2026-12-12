@@ -1,0 +1,1514 @@
+[
+  {
+    "scale": 10000,
+    "days": 1,
+    "store": 0,
+    "mode": "force_custom_plan",
+    "variant": "baseline",
+    "plan_file": "10000_1d_store0_force_custom_plan_baseline.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Index Scan",
+        "index_name": "ix_orders_store_status_paid",
+        "estimated_rows": 1,
+        "actual_rows": 14.0,
+        "shared_hit_blocks": 62,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 1,
+    "store": 0,
+    "mode": "force_generic_plan",
+    "variant": "baseline",
+    "plan_file": "10000_1d_store0_force_generic_plan_baseline.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 33,
+        "actual_rows": 14.0,
+        "shared_hit_blocks": 62,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 30,
+    "store": 0,
+    "mode": "force_custom_plan",
+    "variant": "baseline",
+    "plan_file": "10000_30d_store0_force_custom_plan_baseline.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 665,
+        "actual_rows": 756.0,
+        "shared_hit_blocks": 87,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 30,
+    "store": 0,
+    "mode": "force_generic_plan",
+    "variant": "baseline",
+    "plan_file": "10000_30d_store0_force_generic_plan_baseline.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 33,
+        "actual_rows": 756.0,
+        "shared_hit_blocks": 87,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 90,
+    "store": 0,
+    "mode": "force_custom_plan",
+    "variant": "baseline",
+    "plan_file": "10000_90d_store0_force_custom_plan_baseline.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 2026,
+        "actual_rows": 2268.0,
+        "shared_hit_blocks": 120,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 90,
+    "store": 0,
+    "mode": "force_generic_plan",
+    "variant": "baseline",
+    "plan_file": "10000_90d_store0_force_generic_plan_baseline.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 33,
+        "actual_rows": 2268.0,
+        "shared_hit_blocks": 120,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 1,
+    "store": 1,
+    "mode": "force_custom_plan",
+    "variant": "baseline",
+    "plan_file": "10000_1d_store1_force_custom_plan_baseline.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Index Scan",
+        "index_name": "ix_orders_store_status_paid",
+        "estimated_rows": 1,
+        "actual_rows": 2.0,
+        "shared_hit_blocks": 6,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 1,
+    "store": 1,
+    "mode": "force_generic_plan",
+    "variant": "baseline",
+    "plan_file": "10000_1d_store1_force_generic_plan_baseline.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 3,
+        "actual_rows": 2.0,
+        "shared_hit_blocks": 6,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 30,
+    "store": 1,
+    "mode": "force_custom_plan",
+    "variant": "baseline",
+    "plan_file": "10000_30d_store1_force_custom_plan_baseline.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 67,
+        "actual_rows": 86.0,
+        "shared_hit_blocks": 10,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 30,
+    "store": 1,
+    "mode": "force_generic_plan",
+    "variant": "baseline",
+    "plan_file": "10000_30d_store1_force_generic_plan_baseline.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 3,
+        "actual_rows": 86.0,
+        "shared_hit_blocks": 10,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 90,
+    "store": 1,
+    "mode": "force_custom_plan",
+    "variant": "baseline",
+    "plan_file": "10000_90d_store1_force_custom_plan_baseline.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 203,
+        "actual_rows": 257.0,
+        "shared_hit_blocks": 15,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 90,
+    "store": 1,
+    "mode": "force_generic_plan",
+    "variant": "baseline",
+    "plan_file": "10000_90d_store1_force_generic_plan_baseline.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 3,
+        "actual_rows": 257.0,
+        "shared_hit_blocks": 15,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 1,
+    "store": 0,
+    "mode": "force_custom_plan",
+    "variant": "original",
+    "plan_file": "10000_1d_store0_force_custom_plan_original.json",
+    "plan_count": 20,
+    "candidate_used": 20,
+    "scans": [
+      {
+        "node_type": "Index Only Scan",
+        "index_name": "ix_p05_original",
+        "estimated_rows": 1,
+        "actual_rows": 14.0,
+        "shared_hit_blocks": 3,
+        "heap_fetches": 0,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 1,
+    "store": 0,
+    "mode": "force_generic_plan",
+    "variant": "original",
+    "plan_file": "10000_1d_store0_force_generic_plan_original.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 33,
+        "actual_rows": 14.0,
+        "shared_hit_blocks": 62,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 30,
+    "store": 0,
+    "mode": "force_custom_plan",
+    "variant": "original",
+    "plan_file": "10000_30d_store0_force_custom_plan_original.json",
+    "plan_count": 20,
+    "candidate_used": 20,
+    "scans": [
+      {
+        "node_type": "Index Only Scan",
+        "index_name": "ix_p05_original",
+        "estimated_rows": 665,
+        "actual_rows": 756.0,
+        "shared_hit_blocks": 6,
+        "heap_fetches": 0,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 30,
+    "store": 0,
+    "mode": "force_generic_plan",
+    "variant": "original",
+    "plan_file": "10000_30d_store0_force_generic_plan_original.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 33,
+        "actual_rows": 756.0,
+        "shared_hit_blocks": 93,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 90,
+    "store": 0,
+    "mode": "force_custom_plan",
+    "variant": "original",
+    "plan_file": "10000_90d_store0_force_custom_plan_original.json",
+    "plan_count": 20,
+    "candidate_used": 20,
+    "scans": [
+      {
+        "node_type": "Index Only Scan",
+        "index_name": "ix_p05_original",
+        "estimated_rows": 2026,
+        "actual_rows": 2268.0,
+        "shared_hit_blocks": 14,
+        "heap_fetches": 0,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 90,
+    "store": 0,
+    "mode": "force_generic_plan",
+    "variant": "original",
+    "plan_file": "10000_90d_store0_force_generic_plan_original.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 33,
+        "actual_rows": 2268.0,
+        "shared_hit_blocks": 130,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 1,
+    "store": 1,
+    "mode": "force_custom_plan",
+    "variant": "original",
+    "plan_file": "10000_1d_store1_force_custom_plan_original.json",
+    "plan_count": 20,
+    "candidate_used": 20,
+    "scans": [
+      {
+        "node_type": "Index Scan",
+        "index_name": "ix_p05_original",
+        "estimated_rows": 1,
+        "actual_rows": 2.0,
+        "shared_hit_blocks": 16,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 1,
+    "store": 1,
+    "mode": "force_generic_plan",
+    "variant": "original",
+    "plan_file": "10000_1d_store1_force_generic_plan_original.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 3,
+        "actual_rows": 2.0,
+        "shared_hit_blocks": 6,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 30,
+    "store": 1,
+    "mode": "force_custom_plan",
+    "variant": "original",
+    "plan_file": "10000_30d_store1_force_custom_plan_original.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 67,
+        "actual_rows": 86.0,
+        "shared_hit_blocks": 10,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 30,
+    "store": 1,
+    "mode": "force_generic_plan",
+    "variant": "original",
+    "plan_file": "10000_30d_store1_force_generic_plan_original.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 3,
+        "actual_rows": 86.0,
+        "shared_hit_blocks": 10,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 90,
+    "store": 1,
+    "mode": "force_custom_plan",
+    "variant": "original",
+    "plan_file": "10000_90d_store1_force_custom_plan_original.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 203,
+        "actual_rows": 257.0,
+        "shared_hit_blocks": 15,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 90,
+    "store": 1,
+    "mode": "force_generic_plan",
+    "variant": "original",
+    "plan_file": "10000_90d_store1_force_generic_plan_original.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 3,
+        "actual_rows": 257.0,
+        "shared_hit_blocks": 15,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 1,
+    "store": 0,
+    "mode": "force_custom_plan",
+    "variant": "nonnull_cover",
+    "plan_file": "10000_1d_store0_force_custom_plan_nonnull_cover.json",
+    "plan_count": 20,
+    "candidate_used": 20,
+    "scans": [
+      {
+        "node_type": "Index Only Scan",
+        "index_name": "ix_p05_nonnull_cover",
+        "estimated_rows": 1,
+        "actual_rows": 14.0,
+        "shared_hit_blocks": 3,
+        "heap_fetches": 0,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 1,
+    "store": 0,
+    "mode": "force_generic_plan",
+    "variant": "nonnull_cover",
+    "plan_file": "10000_1d_store0_force_generic_plan_nonnull_cover.json",
+    "plan_count": 20,
+    "candidate_used": 20,
+    "scans": [
+      {
+        "node_type": "Index Only Scan",
+        "index_name": "ix_p05_nonnull_cover",
+        "estimated_rows": 33,
+        "actual_rows": 14.0,
+        "shared_hit_blocks": 3,
+        "heap_fetches": 0,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 30,
+    "store": 0,
+    "mode": "force_custom_plan",
+    "variant": "nonnull_cover",
+    "plan_file": "10000_30d_store0_force_custom_plan_nonnull_cover.json",
+    "plan_count": 20,
+    "candidate_used": 20,
+    "scans": [
+      {
+        "node_type": "Index Only Scan",
+        "index_name": "ix_p05_nonnull_cover",
+        "estimated_rows": 665,
+        "actual_rows": 756.0,
+        "shared_hit_blocks": 7,
+        "heap_fetches": 0,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 30,
+    "store": 0,
+    "mode": "force_generic_plan",
+    "variant": "nonnull_cover",
+    "plan_file": "10000_30d_store0_force_generic_plan_nonnull_cover.json",
+    "plan_count": 20,
+    "candidate_used": 20,
+    "scans": [
+      {
+        "node_type": "Index Only Scan",
+        "index_name": "ix_p05_nonnull_cover",
+        "estimated_rows": 33,
+        "actual_rows": 756.0,
+        "shared_hit_blocks": 7,
+        "heap_fetches": 0,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 90,
+    "store": 0,
+    "mode": "force_custom_plan",
+    "variant": "nonnull_cover",
+    "plan_file": "10000_90d_store0_force_custom_plan_nonnull_cover.json",
+    "plan_count": 20,
+    "candidate_used": 20,
+    "scans": [
+      {
+        "node_type": "Index Only Scan",
+        "index_name": "ix_p05_nonnull_cover",
+        "estimated_rows": 2026,
+        "actual_rows": 2268.0,
+        "shared_hit_blocks": 17,
+        "heap_fetches": 0,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 90,
+    "store": 0,
+    "mode": "force_generic_plan",
+    "variant": "nonnull_cover",
+    "plan_file": "10000_90d_store0_force_generic_plan_nonnull_cover.json",
+    "plan_count": 20,
+    "candidate_used": 20,
+    "scans": [
+      {
+        "node_type": "Index Only Scan",
+        "index_name": "ix_p05_nonnull_cover",
+        "estimated_rows": 33,
+        "actual_rows": 2268.0,
+        "shared_hit_blocks": 17,
+        "heap_fetches": 0,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 1,
+    "store": 1,
+    "mode": "force_custom_plan",
+    "variant": "nonnull_cover",
+    "plan_file": "10000_1d_store1_force_custom_plan_nonnull_cover.json",
+    "plan_count": 20,
+    "candidate_used": 20,
+    "scans": [
+      {
+        "node_type": "Index Scan",
+        "index_name": "ix_p05_nonnull_cover",
+        "estimated_rows": 1,
+        "actual_rows": 2.0,
+        "shared_hit_blocks": 16,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 1,
+    "store": 1,
+    "mode": "force_generic_plan",
+    "variant": "nonnull_cover",
+    "plan_file": "10000_1d_store1_force_generic_plan_nonnull_cover.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 3,
+        "actual_rows": 2.0,
+        "shared_hit_blocks": 6,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 30,
+    "store": 1,
+    "mode": "force_custom_plan",
+    "variant": "nonnull_cover",
+    "plan_file": "10000_30d_store1_force_custom_plan_nonnull_cover.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 67,
+        "actual_rows": 86.0,
+        "shared_hit_blocks": 10,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 30,
+    "store": 1,
+    "mode": "force_generic_plan",
+    "variant": "nonnull_cover",
+    "plan_file": "10000_30d_store1_force_generic_plan_nonnull_cover.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 3,
+        "actual_rows": 86.0,
+        "shared_hit_blocks": 10,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 90,
+    "store": 1,
+    "mode": "force_custom_plan",
+    "variant": "nonnull_cover",
+    "plan_file": "10000_90d_store1_force_custom_plan_nonnull_cover.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 203,
+        "actual_rows": 257.0,
+        "shared_hit_blocks": 15,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 10000,
+    "days": 90,
+    "store": 1,
+    "mode": "force_generic_plan",
+    "variant": "nonnull_cover",
+    "plan_file": "10000_90d_store1_force_generic_plan_nonnull_cover.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 3,
+        "actual_rows": 257.0,
+        "shared_hit_blocks": 15,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 1,
+    "store": 0,
+    "mode": "force_custom_plan",
+    "variant": "baseline",
+    "plan_file": "100000_1d_store0_force_custom_plan_baseline.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 37,
+        "actual_rows": 137.0,
+        "shared_hit_blocks": 182,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 1,
+    "store": 0,
+    "mode": "force_generic_plan",
+    "variant": "baseline",
+    "plan_file": "100000_1d_store0_force_generic_plan_baseline.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 333,
+        "actual_rows": 137.0,
+        "shared_hit_blocks": 182,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 30,
+    "store": 0,
+    "mode": "force_custom_plan",
+    "variant": "baseline",
+    "plan_file": "100000_30d_store0_force_custom_plan_baseline.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 6213,
+        "actual_rows": 7398.0,
+        "shared_hit_blocks": 447,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 30,
+    "store": 0,
+    "mode": "force_generic_plan",
+    "variant": "baseline",
+    "plan_file": "100000_30d_store0_force_generic_plan_baseline.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 333,
+        "actual_rows": 7398.0,
+        "shared_hit_blocks": 447,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 90,
+    "store": 0,
+    "mode": "force_custom_plan",
+    "variant": "baseline",
+    "plan_file": "100000_90d_store0_force_custom_plan_baseline.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 19509,
+        "actual_rows": 22194.0,
+        "shared_hit_blocks": 757,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 90,
+    "store": 0,
+    "mode": "force_generic_plan",
+    "variant": "baseline",
+    "plan_file": "100000_90d_store0_force_generic_plan_baseline.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 333,
+        "actual_rows": 22194.0,
+        "shared_hit_blocks": 757,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 1,
+    "store": 1,
+    "mode": "force_custom_plan",
+    "variant": "baseline",
+    "plan_file": "100000_1d_store1_force_custom_plan_baseline.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 4,
+        "actual_rows": 14.0,
+        "shared_hit_blocks": 18,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 1,
+    "store": 1,
+    "mode": "force_generic_plan",
+    "variant": "baseline",
+    "plan_file": "100000_1d_store1_force_generic_plan_baseline.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 33,
+        "actual_rows": 14.0,
+        "shared_hit_blocks": 18,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 30,
+    "store": 1,
+    "mode": "force_custom_plan",
+    "variant": "baseline",
+    "plan_file": "100000_30d_store1_force_custom_plan_baseline.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 620,
+        "actual_rows": 743.0,
+        "shared_hit_blocks": 47,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 30,
+    "store": 1,
+    "mode": "force_generic_plan",
+    "variant": "baseline",
+    "plan_file": "100000_30d_store1_force_generic_plan_baseline.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 33,
+        "actual_rows": 743.0,
+        "shared_hit_blocks": 47,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 90,
+    "store": 1,
+    "mode": "force_custom_plan",
+    "variant": "baseline",
+    "plan_file": "100000_90d_store1_force_custom_plan_baseline.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 1946,
+        "actual_rows": 2223.0,
+        "shared_hit_blocks": 91,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 90,
+    "store": 1,
+    "mode": "force_generic_plan",
+    "variant": "baseline",
+    "plan_file": "100000_90d_store1_force_generic_plan_baseline.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 33,
+        "actual_rows": 2223.0,
+        "shared_hit_blocks": 91,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 1,
+    "store": 0,
+    "mode": "force_custom_plan",
+    "variant": "original",
+    "plan_file": "100000_1d_store0_force_custom_plan_original.json",
+    "plan_count": 20,
+    "candidate_used": 20,
+    "scans": [
+      {
+        "node_type": "Index Only Scan",
+        "index_name": "ix_p05_original",
+        "estimated_rows": 79,
+        "actual_rows": 137.0,
+        "shared_hit_blocks": 4,
+        "heap_fetches": 0,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 1,
+    "store": 0,
+    "mode": "force_generic_plan",
+    "variant": "original",
+    "plan_file": "100000_1d_store0_force_generic_plan_original.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 333,
+        "actual_rows": 137.0,
+        "shared_hit_blocks": 182,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 30,
+    "store": 0,
+    "mode": "force_custom_plan",
+    "variant": "original",
+    "plan_file": "100000_30d_store0_force_custom_plan_original.json",
+    "plan_count": 20,
+    "candidate_used": 20,
+    "scans": [
+      {
+        "node_type": "Index Only Scan",
+        "index_name": "ix_p05_original",
+        "estimated_rows": 6352,
+        "actual_rows": 7398.0,
+        "shared_hit_blocks": 40,
+        "heap_fetches": 0,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 30,
+    "store": 0,
+    "mode": "force_generic_plan",
+    "variant": "original",
+    "plan_file": "100000_30d_store0_force_generic_plan_original.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 333,
+        "actual_rows": 7398.0,
+        "shared_hit_blocks": 448,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 90,
+    "store": 0,
+    "mode": "force_custom_plan",
+    "variant": "original",
+    "plan_file": "100000_90d_store0_force_custom_plan_original.json",
+    "plan_count": 20,
+    "candidate_used": 20,
+    "scans": [
+      {
+        "node_type": "Index Only Scan",
+        "index_name": "ix_p05_original",
+        "estimated_rows": 19970,
+        "actual_rows": 22194.0,
+        "shared_hit_blocks": 113,
+        "heap_fetches": 0,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 90,
+    "store": 0,
+    "mode": "force_generic_plan",
+    "variant": "original",
+    "plan_file": "100000_90d_store0_force_generic_plan_original.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 333,
+        "actual_rows": 22194.0,
+        "shared_hit_blocks": 758,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 1,
+    "store": 1,
+    "mode": "force_custom_plan",
+    "variant": "original",
+    "plan_file": "100000_1d_store1_force_custom_plan_original.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 8,
+        "actual_rows": 14.0,
+        "shared_hit_blocks": 18,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 1,
+    "store": 1,
+    "mode": "force_generic_plan",
+    "variant": "original",
+    "plan_file": "100000_1d_store1_force_generic_plan_original.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 33,
+        "actual_rows": 14.0,
+        "shared_hit_blocks": 18,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 30,
+    "store": 1,
+    "mode": "force_custom_plan",
+    "variant": "original",
+    "plan_file": "100000_30d_store1_force_custom_plan_original.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 632,
+        "actual_rows": 743.0,
+        "shared_hit_blocks": 47,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 30,
+    "store": 1,
+    "mode": "force_generic_plan",
+    "variant": "original",
+    "plan_file": "100000_30d_store1_force_generic_plan_original.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 33,
+        "actual_rows": 743.0,
+        "shared_hit_blocks": 47,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 90,
+    "store": 1,
+    "mode": "force_custom_plan",
+    "variant": "original",
+    "plan_file": "100000_90d_store1_force_custom_plan_original.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 1986,
+        "actual_rows": 2223.0,
+        "shared_hit_blocks": 91,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 90,
+    "store": 1,
+    "mode": "force_generic_plan",
+    "variant": "original",
+    "plan_file": "100000_90d_store1_force_generic_plan_original.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 33,
+        "actual_rows": 2223.0,
+        "shared_hit_blocks": 91,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 1,
+    "store": 0,
+    "mode": "force_custom_plan",
+    "variant": "nonnull_cover",
+    "plan_file": "100000_1d_store0_force_custom_plan_nonnull_cover.json",
+    "plan_count": 20,
+    "candidate_used": 20,
+    "scans": [
+      {
+        "node_type": "Index Only Scan",
+        "index_name": "ix_p05_nonnull_cover",
+        "estimated_rows": 78,
+        "actual_rows": 137.0,
+        "shared_hit_blocks": 4,
+        "heap_fetches": 0,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 1,
+    "store": 0,
+    "mode": "force_generic_plan",
+    "variant": "nonnull_cover",
+    "plan_file": "100000_1d_store0_force_generic_plan_nonnull_cover.json",
+    "plan_count": 20,
+    "candidate_used": 20,
+    "scans": [
+      {
+        "node_type": "Index Only Scan",
+        "index_name": "ix_p05_nonnull_cover",
+        "estimated_rows": 333,
+        "actual_rows": 137.0,
+        "shared_hit_blocks": 4,
+        "heap_fetches": 0,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 30,
+    "store": 0,
+    "mode": "force_custom_plan",
+    "variant": "nonnull_cover",
+    "plan_file": "100000_30d_store0_force_custom_plan_nonnull_cover.json",
+    "plan_count": 20,
+    "candidate_used": 20,
+    "scans": [
+      {
+        "node_type": "Index Only Scan",
+        "index_name": "ix_p05_nonnull_cover",
+        "estimated_rows": 6395,
+        "actual_rows": 7398.0,
+        "shared_hit_blocks": 51,
+        "heap_fetches": 0,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 30,
+    "store": 0,
+    "mode": "force_generic_plan",
+    "variant": "nonnull_cover",
+    "plan_file": "100000_30d_store0_force_generic_plan_nonnull_cover.json",
+    "plan_count": 20,
+    "candidate_used": 20,
+    "scans": [
+      {
+        "node_type": "Index Only Scan",
+        "index_name": "ix_p05_nonnull_cover",
+        "estimated_rows": 333,
+        "actual_rows": 7398.0,
+        "shared_hit_blocks": 51,
+        "heap_fetches": 0,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 90,
+    "store": 0,
+    "mode": "force_custom_plan",
+    "variant": "nonnull_cover",
+    "plan_file": "100000_90d_store0_force_custom_plan_nonnull_cover.json",
+    "plan_count": 20,
+    "candidate_used": 20,
+    "scans": [
+      {
+        "node_type": "Index Only Scan",
+        "index_name": "ix_p05_nonnull_cover",
+        "estimated_rows": 19677,
+        "actual_rows": 22194.0,
+        "shared_hit_blocks": 145,
+        "heap_fetches": 0,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 90,
+    "store": 0,
+    "mode": "force_generic_plan",
+    "variant": "nonnull_cover",
+    "plan_file": "100000_90d_store0_force_generic_plan_nonnull_cover.json",
+    "plan_count": 20,
+    "candidate_used": 20,
+    "scans": [
+      {
+        "node_type": "Index Only Scan",
+        "index_name": "ix_p05_nonnull_cover",
+        "estimated_rows": 333,
+        "actual_rows": 22194.0,
+        "shared_hit_blocks": 145,
+        "heap_fetches": 0,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 1,
+    "store": 1,
+    "mode": "force_custom_plan",
+    "variant": "nonnull_cover",
+    "plan_file": "100000_1d_store1_force_custom_plan_nonnull_cover.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 8,
+        "actual_rows": 14.0,
+        "shared_hit_blocks": 18,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 1,
+    "store": 1,
+    "mode": "force_generic_plan",
+    "variant": "nonnull_cover",
+    "plan_file": "100000_1d_store1_force_generic_plan_nonnull_cover.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 33,
+        "actual_rows": 14.0,
+        "shared_hit_blocks": 18,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 30,
+    "store": 1,
+    "mode": "force_custom_plan",
+    "variant": "nonnull_cover",
+    "plan_file": "100000_30d_store1_force_custom_plan_nonnull_cover.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 637,
+        "actual_rows": 743.0,
+        "shared_hit_blocks": 47,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 30,
+    "store": 1,
+    "mode": "force_generic_plan",
+    "variant": "nonnull_cover",
+    "plan_file": "100000_30d_store1_force_generic_plan_nonnull_cover.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 33,
+        "actual_rows": 743.0,
+        "shared_hit_blocks": 47,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 90,
+    "store": 1,
+    "mode": "force_custom_plan",
+    "variant": "nonnull_cover",
+    "plan_file": "100000_90d_store1_force_custom_plan_nonnull_cover.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 1960,
+        "actual_rows": 2223.0,
+        "shared_hit_blocks": 91,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "scale": 100000,
+    "days": 90,
+    "store": 1,
+    "mode": "force_generic_plan",
+    "variant": "nonnull_cover",
+    "plan_file": "100000_90d_store1_force_generic_plan_nonnull_cover.json",
+    "plan_count": 20,
+    "candidate_used": 0,
+    "scans": [
+      {
+        "node_type": "Bitmap Heap Scan",
+        "index_name": null,
+        "estimated_rows": 33,
+        "actual_rows": 2223.0,
+        "shared_hit_blocks": 91,
+        "heap_fetches": null,
+        "count": 20
+      }
+    ]
+  }
+]
